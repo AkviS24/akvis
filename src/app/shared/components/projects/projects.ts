@@ -35,7 +35,6 @@ export class Projects {
       return;
     }
     this.demoWindow.document.title = 'Starting demo…';
-    this.demoWindow.blur();
     window.focus();
     this.pendingDemo = project;
     this.demoCancelled = false;
@@ -66,7 +65,6 @@ export class Projects {
         this.authDialog.clearDemoProgress();
         this.authDialog.close();
         this.demoWindow.location.replace(url);
-        this.demoWindow.focus();
         this.demoWindow = null;
       })
       .catch((error: unknown) => this.handleDemoError(error))
@@ -80,7 +78,15 @@ export class Projects {
       this.showDemoAccessDialog.set(true);
       return;
     }
-    this.closeDemoWindow();
+    const handlerUnavailable =
+      error instanceof HttpErrorResponse &&
+      error.status === 503 &&
+      error.url?.includes('/permission-api/');
+    if (handlerUnavailable) {
+      this.redirectDemoWindowToUnavailablePage();
+    } else {
+      this.closeDemoWindow();
+    }
     if (this.authDialog.isOpen()) this.authDialog.close();
     const denied =
       error instanceof HttpErrorResponse &&
@@ -126,6 +132,15 @@ export class Projects {
     this.authDialog.setLoginSuccessHandler(undefined);
     this.authDialog.clearDemoProgress();
     this.closeDemoWindow();
+  }
+
+  /** Keep the demo tab open on the static handler outage page. */
+  private redirectDemoWindowToUnavailablePage(): void {
+    if (this.demoWindow && !this.demoWindow.closed) {
+      this.demoWindow.location.replace('/permission-handler-unavailable.html');
+    }
+    this.demoWindow = null;
+    this.authDialog.setCloseHandler(undefined);
   }
 
   /** Close and release the temporary demo window if it is still open. */
