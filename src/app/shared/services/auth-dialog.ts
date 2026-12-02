@@ -5,6 +5,8 @@ export type AuthMode = 'login' | 'register';
 export interface DemoProgress {
   project: string;
   messages: string[];
+  readyUrl?: string;
+  error?: string;
 }
 
 @Injectable({
@@ -23,6 +25,7 @@ export class AuthDialog {
   private animationTimeout?: ReturnType<typeof setTimeout>;
   private loginSuccessHandler?: () => void;
   private closeHandler?: () => void;
+  private demoRetryHandler?: () => void;
 
   /** Register the one-time action to resume after a successful login. */
   setLoginSuccessHandler(handler?: () => void): void {
@@ -89,6 +92,7 @@ export class AuthDialog {
   }
 
   startDemoProgress(project: string, message: string): void {
+    this.demoRetryHandler = undefined;
     this.demoProgress.set({ project, messages: [message] });
     this.isOpen.set(true);
   }
@@ -102,7 +106,39 @@ export class AuthDialog {
     });
   }
 
+  /** Keep the dialog open and expose the ready URL for a direct user click. */
+  markDemoReady(url: string, message: string): void {
+    const progress = this.demoProgress();
+    if (!progress) return;
+    this.demoRetryHandler = undefined;
+    this.demoProgress.set({
+      ...progress,
+      messages: [...progress.messages, message].slice(-6),
+      readyUrl: url,
+    });
+  }
+
+  /** Keep a failed launch visible and register its explicit retry action. */
+  showDemoError(message: string, retryHandler: () => void): void {
+    const progress = this.demoProgress();
+    this.demoRetryHandler = retryHandler;
+    this.demoProgress.set({
+      project: progress?.project ?? '',
+      messages: progress?.messages ?? [],
+      error: message,
+    });
+    this.isOpen.set(true);
+  }
+
+  retryDemo(): void {
+    const handler = this.demoRetryHandler;
+    if (!handler) return;
+    this.demoRetryHandler = undefined;
+    handler();
+  }
+
   clearDemoProgress(): void {
+    this.demoRetryHandler = undefined;
     this.demoProgress.set(null);
   }
 
@@ -111,6 +147,7 @@ export class AuthDialog {
     this.closeHandler?.();
     this.closeHandler = undefined;
     this.loginSuccessHandler = undefined;
+    this.clearDemoProgress();
 
     this.isClosing.set(true);
     this.animationTimeout = setTimeout(() => {
