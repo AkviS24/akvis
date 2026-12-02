@@ -314,3 +314,52 @@
         animation: none;
     }
 }
+
+
+.demo-ready-icon,
+.demo-error-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--mint-color);
+    border-radius: 50%;
+    color: var(--mint-color);
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.demo-error-icon {
+    border-color: var(--orange-color);
+    color: var(--orange-color);
+}
+
+.demo-error-message {
+    max-width: 620px;
+    margin: 0;
+    color: var(--mint-color);
+    line-height: 1.6;
+}
+
+.demo-open-button {
+    align-self: center;
+    min-width: 210px;
+    margin-top: 12px;
+    padding: 15px 30px;
+    border: 1px solid var(--mint-color);
+    background-color: var(--mint-color);
+    color: #0B042D;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        background-color: transparent;
+        color: var(--orange-color);
+    }
+}
