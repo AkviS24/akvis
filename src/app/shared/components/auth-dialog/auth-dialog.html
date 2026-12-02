@@ -4,6 +4,26 @@
     [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() !== null ? translate.t().auth.activationSuccessTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
     @if (authDialog.demoProgress(); as progress) {
     <div class="demo-progress" role="status" aria-live="polite">
+      @if (progress.readyUrl) {
+      <div class="demo-ready-icon" aria-hidden="true">✓</div>
+      <h2>{{ translate.t().projects.demoReady }}</h2>
+      <p class="demo-progress-project">{{ progress.project }}</p>
+      <div class="demo-terminal" aria-label="Demo-Startstatus">
+        @for (message of progress.messages; track $index) {
+        <p><span aria-hidden="true">&gt;</span> {{ message }}</p>
+        }
+      </div>
+      <a class="demo-open-button" [href]="progress.readyUrl" target="_blank" rel="noopener noreferrer"
+        (click)="authDialog.close()">{{ translate.t().projects.demoOpen }}</a>
+      } @else if (progress.error) {
+      <div class="demo-error-icon" aria-hidden="true">!</div>
+      <h2>{{ translate.t().projects.demoLaunchFailed }}</h2>
+      <p class="demo-progress-project">{{ progress.project }}</p>
+      <p class="demo-error-message">{{ progress.error }}</p>
+      <button type="button" class="demo-open-button" (click)="authDialog.retryDemo()">
+        {{ translate.t().projects.demoRetry }}
+      </button>
+      } @else {
       <div class="demo-spinner" aria-hidden="true"></div>
       <h2>{{ translate.t().projects.demoStarting }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
@@ -12,6 +32,7 @@
         <p><span aria-hidden="true">&gt;</span> {{ message }}</p>
         }
       </div>
+      }
     </div>
     } @else if (authDialog.registrationComplete()) {
     <app-registration-confirmation />
