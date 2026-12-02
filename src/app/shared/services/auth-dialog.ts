@@ -119,11 +119,11 @@ export class AuthDialog {
   }
 
   /** Keep a failed launch visible and register its explicit retry action. */
-  showDemoError(message: string, retryHandler: () => void): void {
+  showDemoError(project: string, message: string, retryHandler: () => void): void {
     const progress = this.demoProgress();
     this.demoRetryHandler = retryHandler;
     this.demoProgress.set({
-      project: progress?.project ?? '',
+      project: progress?.project ?? project,
       messages: progress?.messages ?? [],
       error: message,
     });
