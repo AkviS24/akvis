@@ -4,7 +4,6 @@ import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/cor
 import { DemoLaunchService, PortfolioAuthenticationRequired } from '../../services/demo-launch';
 import type { DemoProject } from '../../services/demo-launch';
 import { AuthDialog as AuthDialogService } from '../../services/auth-dialog';
-import { StatusDialog as StatusDialogService } from '../../services/status-dialog';
 import { TranslationService } from '../../services/translation';
 
 @Component({
@@ -18,7 +17,6 @@ export class Projects {
   translate = inject(TranslationService);
   private demoLaunch = inject(DemoLaunchService);
   private authDialog = inject(AuthDialogService);
-  private statusDialog = inject(StatusDialogService);
 
   isLaunchingDemo = signal(false);
   showDemoAccessDialog = signal(false);
