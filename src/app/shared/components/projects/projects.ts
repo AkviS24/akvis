@@ -78,7 +78,7 @@ export class Projects {
 
     this.authDialog.showDemoError(project, message, () => {
       if (this.demoCancelled) return;
-      this.authDialog.clearDemoProgress();
+      this.authDialog.startDemoProgress(project, this.translate.t().projects.demoStarting);
       this.launchDemo(project);
     });
   }
