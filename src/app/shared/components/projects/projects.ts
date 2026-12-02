@@ -76,7 +76,7 @@ export class Projects {
         ? this.translate.t().projects.demoUnavailable
         : this.translate.t().projects.demoLaunchFailed;
 
-    this.authDialog.showDemoError(message, () => {
+    this.authDialog.showDemoError(project, message, () => {
       if (this.demoCancelled) return;
       this.authDialog.clearDemoProgress();
       this.launchDemo(project);
