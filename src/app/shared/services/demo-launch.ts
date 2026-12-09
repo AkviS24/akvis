@@ -13,6 +13,10 @@ import { AuthService } from './auth';
 
 export type DemoProject = 'join' | 'kanmind' | 'el-pollo-loco' | 'quizzy';
 
+interface PermissionHandlerCsrfResponse {
+  csrfToken: string;
+}
+
 interface DemoAuthorizationResponse {
   state: 'starting' | 'ready';
   status_url: string;
@@ -44,11 +48,23 @@ export class DemoLaunchService {
     const { assertion } = await firstValueFrom(
       this.auth.createDemoAssertion(project),
     );
+    const { csrfToken } = await firstValueFrom(
+      this.http.get<PermissionHandlerCsrfResponse>(
+        this.apiUrl + 'csrf/',
+        { withCredentials: true },
+      ),
+    );
+    if (!csrfToken) {
+      throw new Error('The Permission Handler did not provide a CSRF token.');
+    }
     const launch = await firstValueFrom(
       this.http.post<DemoAuthorizationResponse>(
         this.apiUrl + 'authorize/',
         { assertion },
-        { withCredentials: true },
+        {
+          headers: { 'X-CSRFToken': csrfToken },
+          withCredentials: true,
+        },
       ),
     );
     onProgress?.('Permission Handler accepted the request. Waiting for project readiness…');
