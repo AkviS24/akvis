@@ -15,11 +15,18 @@ function getCookie(name: string): string | null {
 }
 
 export const csrfInterceptor: HttpInterceptorFn = (req, next) => {
-  const isApiRequest = req.url.startsWith('/api/');
+  const isApiRequest =
+    req.url.startsWith('/api/') ||
+    req.url.startsWith('/permission-api/api/');
   const isWriteRequest = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
   const csrfToken = getCookie('csrftoken');
 
-  if (!isApiRequest || !isWriteRequest || !csrfToken) {
+  if (
+    !isApiRequest ||
+    !isWriteRequest ||
+    !csrfToken ||
+    req.headers.has('X-CSRFToken')
+  ) {
     return next(req);
   }
 
