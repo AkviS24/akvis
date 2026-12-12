@@ -36,11 +36,17 @@ export class Contact {
 
       this.http.post('https://formspree.io/f/xkoavznz', formData).subscribe({
         next: () => {
-          this.statusDialog.showSuccess(this.translate.t().contact.sendSuccess);
+          this.statusDialog.showSuccess({
+            de: 'Vielen Dank! Deine Nachricht wurde gesendet.',
+            en: 'Thank you! Your message has been sent.',
+          });
           this.contactForm.reset();
         },
         error: (error) => {
-          this.statusDialog.showError(this.translate.t().contact.sendFailed);
+          this.statusDialog.showError({
+            de: 'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.',
+            en: 'Your message could not be sent. Please try again.',
+          });
           console.error('Formspree Error:', error);
         },
       });
