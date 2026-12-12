@@ -36,9 +36,9 @@
       <div class="demo-spinner" aria-hidden="true"></div>
       <h2>{{ translate.t().projects.demoStarting }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
-      <div class="demo-terminal" aria-label="Demo-Startstatus">
+      <div class="demo-terminal" [attr.aria-label]="translate.t().projects.progressLabel">
         @for (message of progress.messages; track $index) {
-        <p><span aria-hidden="true">&gt;</span> {{ message }}</p>
+        <p><span aria-hidden="true">&gt;</span> {{ translate.t().projects[message] }}</p>
         }
       </div>
       }
