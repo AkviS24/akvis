@@ -28,7 +28,7 @@
       <div class="demo-error-icon" aria-hidden="true">!</div>
       <h2>{{ translate.t().projects.demoLaunchFailed }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
-      <p class="demo-error-message">{{ progress.error }}</p>
+      <p class="demo-error-message">{{ progress.error[translate.lang()] }}</p>
       <button type="button" class="demo-open-button" (click)="authDialog.retryDemo()">
         {{ translate.t().projects.demoRetry }}
       </button>
