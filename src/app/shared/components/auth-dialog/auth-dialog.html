@@ -4,7 +4,7 @@
     [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() !== null ? translate.t().auth.activationSuccessTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
     <a class="auth-domain" href="https://www.ak-coding.de">www.ak-coding.de</a>
     <div class="auth-dialog-controls">
-      <div class="auth-language" aria-label="Language">
+      <div class="auth-language" [attr.aria-label]="translate.t().auth.language">
         <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'" (click)="translate.setLang('de')">DE</button>
         |
         <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="translate.setLang('en')">EN</button>
