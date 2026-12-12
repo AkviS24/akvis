@@ -1,7 +1,7 @@
 @if (authDialog.isOpen()) {
 <div class="auth-overlay" [class.closing]="authDialog.isClosing()" (click)="authDialog.close()">
   <section class="auth-dialog" [class.closing]="authDialog.isClosing()" role="dialog" aria-modal="true"
-    [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() !== null ? translate.t().auth.activationSuccessTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
+    [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() === true ? translate.t().auth.activationSuccessTitle : authDialog.activationResult() === false ? translate.t().auth.activationFailedTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
     <a class="auth-domain" href="https://www.ak-coding.de">www.ak-coding.de</a>
     <div class="auth-dialog-controls">
       <div class="auth-language" [attr.aria-label]="translate.t().auth.language">
