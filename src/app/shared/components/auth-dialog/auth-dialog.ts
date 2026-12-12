@@ -72,7 +72,7 @@ export class AuthDialog {
         finalize(() => (this.isSubmitting = false)),
       )
       .subscribe({
-        next: (response) => {
+        next: () => {
           this.statusDialog.showSuccess({
             de: 'Du wurdest erfolgreich angemeldet.',
             en: 'You have been logged in successfully.',
