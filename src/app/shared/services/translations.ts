@@ -69,6 +69,8 @@ export const TRANSLATIONS = {
             emailError: 'Please enter a valid email address.',
             messageError: 'You cannot send an empty mail.',
             send: 'Send',
+            sendSuccess: 'Thank you! Your message has been sent.',
+            sendFailed: 'Your message could not be sent. Please try again.',
         },
         footer: {
             legalNotice: 'Legal notice',
@@ -174,6 +176,8 @@ export const TRANSLATIONS = {
             emailError: 'Bitte gib eine gültige E-Mail-Adresse ein.',
             messageError: 'Du kannst keine leere Nachricht senden.',
             send: 'Senden',
+            sendSuccess: 'Vielen Dank! Deine Nachricht wurde gesendet.',
+            sendFailed: 'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.',
         },
         footer: {
             legalNotice: 'Impressum',
