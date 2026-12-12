@@ -30,7 +30,7 @@
     }
 
     <p class="status-message">
-      {{ typeof status.message === 'string' ? status.message : status.message[translate.lang()] }}
+      {{ getMessage(status.message) }}
     </p>
   </aside>
 }
