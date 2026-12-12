@@ -50,7 +50,7 @@ export class Projects {
         if (this.demoCancelled) return;
         this.pendingDemo = undefined;
         this.authDialog.setCloseHandler(undefined);
-        this.authDialog.markDemoReady(url, this.translate.t().projects.demoReady);
+        this.authDialog.markDemoReady(url, 'progressReady');
       })
       .catch((error: unknown) => this.handleDemoError(error, project))
       .finally(() => this.isLaunchingDemo.set(false));
@@ -70,14 +70,23 @@ export class Projects {
       error.status === 403 &&
       error.url?.includes('/permission-api/');
     const message = denied
-      ? this.translate.t().projects.demoAccessDenied
+      ? {
+          de: 'Der Zugriff auf diese Demo wurde für dein Konto nicht freigegeben.',
+          en: 'Access to this demo has not been approved for your account.',
+        }
       : error instanceof HttpErrorResponse && error.status === 503
-        ? this.translate.t().projects.demoUnavailable
-        : this.translate.t().projects.demoLaunchFailed;
+        ? {
+            de: 'Diese Demo ist momentan nicht verfügbar. Bitte versuche es später erneut.',
+            en: 'This demo is currently unavailable. Please try again later.',
+          }
+        : {
+            de: 'Die Demo konnte nicht gestartet werden. Bitte versuche es später erneut.',
+            en: 'The demo could not be started. Please try again later.',
+          };
 
     this.authDialog.showDemoError(project, message, () => {
       if (this.demoCancelled) return;
-      this.authDialog.startDemoProgress(project, this.translate.t().projects.demoStarting);
+      this.authDialog.startDemoProgress(project, 'progressSessionVerified');
       this.launchDemo(project);
     });
   }
