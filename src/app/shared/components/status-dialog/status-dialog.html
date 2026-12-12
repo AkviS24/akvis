@@ -8,7 +8,7 @@
     aria-live="assertive"
   >
     <div class="status-controls">
-      <div class="status-language" aria-label="Language">
+      <div class="status-language" [attr.aria-label]="translate.t().auth.language">
         <button type="button" [class.active]="translate.lang() === 'de'" (click)="translate.setLang('de')">DE</button>
         |
         <button type="button" [class.active]="translate.lang() === 'en'" (click)="translate.setLang('en')">EN</button>
@@ -20,7 +20,8 @@
       (click)="statusDialog.close()"
     >
       &times;
-    </button>
+      </button>
+    </div>
 
     @if (status.type === 'success') {
       <span class="status-icon" aria-hidden="true">✓</span>
