@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { TranslationService } from '../../services/translation';
+import { StatusDialog } from '../../services/status-dialog';
 
 @Component({
   selector: 'app-contact',
@@ -14,6 +15,7 @@ import { TranslationService } from '../../services/translation';
 })
 export class Contact {
   translate = inject(TranslationService);
+  private statusDialog = inject(StatusDialog);
   contactForm: FormGroup;
 
   constructor(
@@ -33,12 +35,12 @@ export class Contact {
       const formData = this.contactForm.value;
 
       this.http.post('https://formspree.io/f/xkoavznz', formData).subscribe({
-        next: (response) => {
-          alert('Vielen Dank! Deine Nachricht wurde gesendet.');
+        next: () => {
+          this.statusDialog.showSuccess(this.translate.t().contact.sendSuccess);
           this.contactForm.reset();
         },
         error: (error) => {
-          alert('Fehler beim Senden. Bitte versuche es noch einmal.');
+          this.statusDialog.showError(this.translate.t().contact.sendFailed);
           console.error('Formspree Error:', error);
         },
       });
