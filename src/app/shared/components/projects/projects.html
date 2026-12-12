@@ -94,7 +94,14 @@
     <div class="kanmind-access-overlay" (click)="closeDemoAccessDialog()">
         <section class="kanmind-access-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-access-title" (click)="$event.stopPropagation()">
             <a class="kanmind-access-domain" href="https://ak-coding.de">ak-coding.de</a>
-            <button type="button" class="kanmind-access-close" [attr.aria-label]="translate.t().projects.closeDialog" (click)="closeDemoAccessDialog()">&times;</button>
+            <div class="kanmind-access-controls">
+                <div class="kanmind-access-language" [attr.aria-label]="translate.t().auth.language">
+                    <button type="button" [class.active]="translate.lang() === 'de'" (click)="translate.setLang('de')">DE</button>
+                    |
+                    <button type="button" [class.active]="translate.lang() === 'en'" (click)="translate.setLang('en')">EN</button>
+                </div>
+                <button type="button" class="kanmind-access-close" [attr.aria-label]="translate.t().projects.closeDialog" (click)="closeDemoAccessDialog()">&times;</button>
+            </div>
             <div class="kanmind-access-header">
                 <span class="kanmind-access-logo">&lt;AK&gt;</span>
                 <h2 id="demo-access-title">{{ translate.t().projects.demoAccessTitle }}</h2>
