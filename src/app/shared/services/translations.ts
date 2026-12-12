@@ -79,6 +79,7 @@ export const TRANSLATIONS = {
         auth: {
             login: 'Login',
             register: 'Register',
+            language: 'Language',
             email: 'E-mail address',
             username: 'Username',
             password: 'Password',
@@ -186,6 +187,7 @@ export const TRANSLATIONS = {
         auth: {
             login: 'Anmelden',
             register: 'Registrieren',
+            language: 'Sprache',
             email: 'E-Mail-Adresse',
             username: 'Benutzername',
             password: 'Passwort',
