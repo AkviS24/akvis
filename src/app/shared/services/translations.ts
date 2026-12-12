@@ -8,6 +8,7 @@ export const TRANSLATIONS = {
             projects: 'Projects',
             contact: 'Contact',
             login: 'Login',
+            logout: 'Logout',
         },
         hero: {
             job: 'SOFTWARE DEVELOPER',
@@ -43,6 +44,12 @@ export const TRANSLATIONS = {
             demoUnavailable: 'This demo is currently unavailable. Please try again later.',
             demoLaunchFailed: 'The demo could not be started. Please try again later.',
             closeDialog: 'Close dialog',
+            progressLabel: 'Demo startup status',
+            progressSessionVerified: 'Portfolio session verified.',
+            progressAssertionRequested: 'Requesting short-lived authorization.',
+            progressAuthorizationAccepted: 'Authorization accepted. Waiting for project readiness.',
+            progressCheckingStartup: 'Checking project startup status.',
+            progressReady: 'Demo is ready. Opening the project.',
             polloLocoDescription: 'Jump, run and fight against the Crazy Main Chicken and his little Army of Chickens. For every Kill or Hit to the Main Chicken, you will earn Coins where you can buy Salsa Bottles as Ammunition to Use as Weapons.',
             quizzyDescription: 'Generate multiple-choice quizzes from YouTube videos. Audio is transcribed with Whisper and questions are created with Gemini.',
         },
@@ -68,6 +75,8 @@ export const TRANSLATIONS = {
             emailError: 'Please enter a valid email address.',
             messageError: 'You cannot send an empty mail.',
             send: 'Send',
+            sendSuccess: 'Thank you! Your message has been sent.',
+            sendFailed: 'Your message could not be sent. Please try again.',
         },
         footer: {
             legalNotice: 'Legal notice',
@@ -76,6 +85,7 @@ export const TRANSLATIONS = {
         auth: {
             login: 'Login',
             register: 'Register',
+            language: 'Language',
             email: 'E-mail address',
             username: 'Username',
             password: 'Password',
@@ -101,6 +111,8 @@ export const TRANSLATIONS = {
             activationSuccessMessage: 'Your account is active. You can now log in.',
             activationFailedTitle: 'Activation failed',
             activationFailedMessage: 'The activation link is invalid or expired. Please request a new activation email.',
+            logoutSuccess: 'You have been logged out successfully.',
+            logoutFailed: 'Logout failed. The server could not end your session. Please try again.',
         },
     },
     de: {
@@ -110,6 +122,7 @@ export const TRANSLATIONS = {
             projects: 'Projekte',
             contact: 'Kontakt',
             login: 'Anmelden',
+            logout: 'Abmelden',
         },
         hero: {
             job: 'SOFTWARE DEVELOPER',
@@ -145,6 +158,12 @@ export const TRANSLATIONS = {
             demoUnavailable: 'Diese Demo ist momentan nicht verfügbar. Bitte versuche es später erneut.',
             demoLaunchFailed: 'Die Demo konnte nicht gestartet werden. Bitte versuche es später erneut.',
             closeDialog: 'Dialog schließen',
+            progressLabel: 'Demo-Startstatus',
+            progressSessionVerified: 'Portfolio-Sitzung bestätigt.',
+            progressAssertionRequested: 'Kurzlebige Zugriffsfreigabe wird angefordert.',
+            progressAuthorizationAccepted: 'Zugriff freigegeben. Warte auf die Bereitschaft des Projekts.',
+            progressCheckingStartup: 'Projektstart wird überprüft.',
+            progressReady: 'Die Demo ist bereit. Das Projekt wird geöffnet.',
             polloLocoDescription: 'Renne, springe und kämpfe gegen das verrückte Oberhuhn und seine kleine Hühner-Armee. Für jeden Treffer verdienst du Münzen, mit denen du Salsa-Flaschen als Munition kaufen kannst.',
             quizzyDescription: 'Erstelle Multiple-Choice-Quizze aus YouTube-Videos. Whisper transkribiert den Ton, Gemini generiert daraus die Fragen.',
         },
@@ -170,6 +189,8 @@ export const TRANSLATIONS = {
             emailError: 'Bitte gib eine gültige E-Mail-Adresse ein.',
             messageError: 'Du kannst keine leere Nachricht senden.',
             send: 'Senden',
+            sendSuccess: 'Vielen Dank! Deine Nachricht wurde gesendet.',
+            sendFailed: 'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.',
         },
         footer: {
             legalNotice: 'Impressum',
@@ -178,6 +199,7 @@ export const TRANSLATIONS = {
         auth: {
             login: 'Anmelden',
             register: 'Registrieren',
+            language: 'Sprache',
             email: 'E-Mail-Adresse',
             username: 'Benutzername',
             password: 'Passwort',
@@ -203,6 +225,8 @@ export const TRANSLATIONS = {
             activationSuccessMessage: 'Dein Konto ist jetzt aktiv. Du kannst dich anmelden.',
             activationFailedTitle: 'Aktivierung fehlgeschlagen',
             activationFailedMessage: 'Der Aktivierungslink ist ungültig oder abgelaufen. Bitte fordere eine neue Aktivierungs-E-Mail an.',
+            logoutSuccess: 'Du wurdest erfolgreich abgemeldet.',
+            logoutFailed: 'Die Abmeldung ist fehlgeschlagen. Der Server konnte deine Sitzung nicht beenden. Bitte versuche es erneut.',
         },
     },
 } as const;

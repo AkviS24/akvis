@@ -10,6 +10,7 @@ import {
 } from 'rxjs';
 
 import { AuthService } from './auth';
+import type { DemoProgressKey } from './auth-dialog';
 
 export type DemoProject = 'join' | 'kanmind' | 'el-pollo-loco' | 'quizzy';
 
@@ -40,11 +41,11 @@ export class DemoLaunchService {
   private readonly apiUrl = '/permission-api/api/demo/';
 
   /** Authenticate, authorize and poll the handler before returning a safe redirect. */
-  async launch(project: DemoProject, onProgress?: (message: string) => void): Promise<string> {
+  async launch(project: DemoProject, onProgress?: (message: DemoProgressKey) => void): Promise<string> {
     await firstValueFrom(this.auth.getCsrfCookie());
     await this.ensurePortfolioSession();
-    onProgress?.('Portfolio session verified. Requesting authorization…');
-    onProgress?.('Requesting short-lived authorization assertion…');
+    onProgress?.('progressSessionVerified');
+    onProgress?.('progressAssertionRequested');
     const { assertion } = await firstValueFrom(
       this.auth.createDemoAssertion(project),
     );
@@ -67,12 +68,12 @@ export class DemoLaunchService {
         },
       ),
     );
-    onProgress?.('Permission Handler accepted the request. Waiting for project readiness…');
+    onProgress?.('progressAuthorizationAccepted');
     const status = await this.waitForReady(launch.status_url, onProgress);
     if (status.state !== 'ready') {
       throw new Error(`Demo launch ended with state: ${status.state}`);
     }
-    onProgress?.('Demo is ready. Opening the project…');
+    onProgress?.('progressReady');
     return this.getSafeRedirect(status.redirect_to);
   }
 
@@ -97,7 +98,7 @@ export class DemoLaunchService {
 
   private async waitForReady(
     statusPath: string,
-    onProgress?: (message: string) => void,
+    onProgress?: (message: DemoProgressKey) => void,
   ): Promise<DemoStatusResponse> {
     const statusTarget = new URL(
       statusPath,
@@ -117,7 +118,7 @@ export class DemoLaunchService {
     return firstValueFrom(
       timer(0, 2000).pipe(
         switchMap(() => {
-          onProgress?.('Checking project startup status…');
+          onProgress?.('progressCheckingStartup');
           return this.http.get<DemoStatusResponse>(statusTarget.toString(), {
             withCredentials: true,
           });

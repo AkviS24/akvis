@@ -1,16 +1,25 @@
 @if (authDialog.isOpen()) {
 <div class="auth-overlay" [class.closing]="authDialog.isClosing()" (click)="authDialog.close()">
   <section class="auth-dialog" [class.closing]="authDialog.isClosing()" role="dialog" aria-modal="true"
-    [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() !== null ? translate.t().auth.activationSuccessTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
+    [attr.aria-label]="authDialog.demoProgress() ? translate.t().projects.demoStarting : authDialog.registrationComplete() ? translate.t().auth.activationEmailSentTitle : isForgotPassword ? translate.t().auth.forgotPassword  : authDialog.passwordReset() ? translate.t().auth.resetPassword : authDialog.activationResult() === true ? translate.t().auth.activationSuccessTitle : authDialog.activationResult() === false ? translate.t().auth.activationFailedTitle : authDialog.mode() === 'login' ? translate.t().auth.login : translate.t().auth.register" (click)="$event.stopPropagation()">
+    <a class="auth-domain" href="https://www.ak-coding.de">www.ak-coding.de</a>
+    <div class="auth-dialog-controls">
+      <div class="auth-language" [attr.aria-label]="translate.t().auth.language">
+        <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'" (click)="translate.setLang('de')">DE</button>
+        |
+        <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="translate.setLang('en')">EN</button>
+      </div>
+      <button type="button" class="auth-dialog-close" [attr.aria-label]="translate.t().projects.closeDialog" (click)="authDialog.close()">&times;</button>
+    </div>
     @if (authDialog.demoProgress(); as progress) {
     <div class="demo-progress" role="status" aria-live="polite">
       @if (progress.readyUrl) {
       <div class="demo-ready-icon" aria-hidden="true">✓</div>
       <h2>{{ translate.t().projects.demoReady }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
-      <div class="demo-terminal" aria-label="Demo-Startstatus">
+      <div class="demo-terminal" [attr.aria-label]="translate.t().projects.progressLabel">
         @for (message of progress.messages; track $index) {
-        <p><span aria-hidden="true">&gt;</span> {{ message }}</p>
+        <p><span aria-hidden="true">&gt;</span> {{ translate.t().projects[message] }}</p>
         }
       </div>
       <a class="demo-open-button" [href]="progress.readyUrl" target="_blank" rel="noopener noreferrer"
@@ -19,7 +28,7 @@
       <div class="demo-error-icon" aria-hidden="true">!</div>
       <h2>{{ translate.t().projects.demoLaunchFailed }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
-      <p class="demo-error-message">{{ progress.error }}</p>
+      <p class="demo-error-message">{{ progress.error[translate.lang()] }}</p>
       <button type="button" class="demo-open-button" (click)="authDialog.retryDemo()">
         {{ translate.t().projects.demoRetry }}
       </button>
@@ -27,9 +36,9 @@
       <div class="demo-spinner" aria-hidden="true"></div>
       <h2>{{ translate.t().projects.demoStarting }}</h2>
       <p class="demo-progress-project">{{ progress.project }}</p>
-      <div class="demo-terminal" aria-label="Demo-Startstatus">
+      <div class="demo-terminal" [attr.aria-label]="translate.t().projects.progressLabel">
         @for (message of progress.messages; track $index) {
-        <p><span aria-hidden="true">&gt;</span> {{ message }}</p>
+        <p><span aria-hidden="true">&gt;</span> {{ translate.t().projects[message] }}</p>
         }
       </div>
       }
@@ -54,7 +63,6 @@
       }
     </div>
     } @else if (authDialog.passwordReset(); as reset) {
-    <a class="auth-domain" href="https://www.ak-coding.de">www.ak-coding.de</a>
     <div class="auth-header">
       <div class="auth-brand"><span class="auth-logo">&lt;AK&gt;</span><h2>{{ translate.t().auth.resetPassword }}</h2></div>
     </div>
@@ -64,10 +72,6 @@
       <button type="submit" class="auth-submit" [disabled]="isSubmitting">{{ translate.t().auth.resetPassword }}</button>
     </form>
     } @else {
-    <a class="auth-domain" href="https://www.ak-coding.de">
-      www.ak-coding.de
-    </a>
-
     <div class="auth-header">
       <div class="auth-brand">
         <span class="auth-logo">&lt;AK&gt;</span>
@@ -80,17 +84,6 @@
         </h2>
       </div>
 
-      <div class="auth-language">
-        <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'"
-          (click)="translate.setLang('de')">
-          DE
-        </button>
-        |
-        <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'"
-          (click)="translate.setLang('en')">
-          EN
-        </button>
-      </div>
     </div>
 
     @if (isForgotPassword) {

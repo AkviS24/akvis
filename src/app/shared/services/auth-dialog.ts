@@ -1,12 +1,20 @@
 import { Injectable, signal } from '@angular/core';
+import type { BilingualMessage } from './status-dialog';
 
 export type AuthMode = 'login' | 'register';
 
+export type DemoProgressKey =
+  | 'progressSessionVerified'
+  | 'progressAssertionRequested'
+  | 'progressAuthorizationAccepted'
+  | 'progressCheckingStartup'
+  | 'progressReady';
+
 export interface DemoProgress {
   project: string;
-  messages: string[];
+  messages: DemoProgressKey[];
   readyUrl?: string;
-  error?: string;
+  error?: BilingualMessage;
 }
 
 @Injectable({
@@ -91,13 +99,13 @@ export class AuthDialog {
     this.registrationComplete.set(true);
   }
 
-  startDemoProgress(project: string, message: string): void {
+  startDemoProgress(project: string, message: DemoProgressKey): void {
     this.demoRetryHandler = undefined;
     this.demoProgress.set({ project, messages: [message] });
     this.isOpen.set(true);
   }
 
-  updateDemoProgress(message: string): void {
+  updateDemoProgress(message: DemoProgressKey): void {
     const progress = this.demoProgress();
     if (!progress) return;
     this.demoProgress.set({
@@ -107,7 +115,7 @@ export class AuthDialog {
   }
 
   /** Keep the dialog open and expose the ready URL for a direct user click. */
-  markDemoReady(url: string, message: string): void {
+  markDemoReady(url: string, message: DemoProgressKey): void {
     const progress = this.demoProgress();
     if (!progress) return;
     this.demoRetryHandler = undefined;
@@ -119,7 +127,7 @@ export class AuthDialog {
   }
 
   /** Keep a failed launch visible and register its explicit retry action. */
-  showDemoError(project: string, message: string, retryHandler: () => void): void {
+  showDemoError(project: string, message: BilingualMessage, retryHandler: () => void): void {
     const progress = this.demoProgress();
     this.demoRetryHandler = retryHandler;
     this.demoProgress.set({

@@ -50,9 +50,14 @@ export class AuthDialog {
         finalize(() => (this.isSubmitting = false)),
       )
       .subscribe({
-        next: () => this.statusDialog.showSuccess(this.translate.t().auth.passwordResetRequestSent),
-        error: () =>
-          this.statusDialog.showError(this.translate.t().auth.passwordResetRequestFailed),
+        next: () => this.statusDialog.showSuccess({
+          de: 'Falls ein aktives Konto mit dieser E-Mail-Adresse existiert, wurde ein Link zum Zurücksetzen des Passworts versendet.',
+          en: 'If an active account exists for this email address, a password reset link has been sent.',
+        }),
+        error: () => this.statusDialog.showError({
+          de: 'Die Anfrage konnte nicht verarbeitet werden. Bitte versuche es später erneut.',
+          en: 'The request could not be processed. Please try again later.',
+        }),
       });
   }
 
@@ -67,8 +72,11 @@ export class AuthDialog {
         finalize(() => (this.isSubmitting = false)),
       )
       .subscribe({
-        next: (response) => {
-          this.statusDialog.showSuccess(response.detail);
+        next: () => {
+          this.statusDialog.showSuccess({
+            de: 'Du wurdest erfolgreich angemeldet.',
+            en: 'You have been logged in successfully.',
+          });
           if (!this.authDialog.notifyLoginSuccess()) this.authDialog.close();
         },
         error: (error: HttpErrorResponse) => {
@@ -81,7 +89,10 @@ export class AuthDialog {
   confirmPasswordReset(password: string, passwordConfirm: string): void {
     const reset = this.authDialog.passwordReset();
     if (!reset || password !== passwordConfirm) {
-      this.statusDialog.showError(this.translate.t().auth.passwordMismatch);
+      this.statusDialog.showError({
+        de: 'Die Passwörter stimmen nicht überein.',
+        en: 'The passwords do not match.',
+      });
       return;
     }
     this.isSubmitting = true;
@@ -95,14 +106,20 @@ export class AuthDialog {
       )
       .subscribe({
         next: () => this.authDialog.showPasswordResetComplete(),
-        error: () => this.statusDialog.showError(this.translate.t().auth.passwordResetFailed),
+        error: () => this.statusDialog.showError({
+          de: 'Das Passwort konnte nicht zurückgesetzt werden. Der Link ist möglicherweise ungültig oder abgelaufen.',
+          en: 'The password could not be reset. The link may be invalid or expired.',
+        }),
       });
   }
 
   /** Return to the login form after the password was reset successfully. */
   finishPasswordReset(): void {
     this.authDialog.openLogin();
-    this.statusDialog.showSuccess(this.translate.t().auth.passwordResetSuccess);
+    this.statusDialog.showSuccess({
+      de: 'Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt anmelden.',
+      en: 'Your password has been reset successfully. You can now log in.',
+    });
   }
 
   /** Register a new account and show the in-dialog confirmation on success. */
@@ -131,7 +148,7 @@ export class AuthDialog {
   }
 
   /** Resolve a backend authentication error into a localized user message. */
-  private getErrorMessage(error: HttpErrorResponse, action: 'login' | 'register'): string {
+  private getErrorMessage(error: HttpErrorResponse, action: 'login' | 'register'): { de: string; en: string } {
     const response = error.error as Record<string, unknown> | null;
 
     const detail = response?.['detail'];
@@ -145,29 +162,27 @@ export class AuthDialog {
           : null;
 
     if (message === 'No active account found with the given credentials') {
-      return this.translate.lang() === 'de'
-        ? 'Anmeldung fehlgeschlagen. Bitte überprüfe deine Zugangsdaten oder aktiviere zuerst dein Konto.'
-        : 'Login failed. Please check your credentials or activate your account first.';
+      return {
+        de: 'Anmeldung fehlgeschlagen. Bitte überprüfe deine Zugangsdaten oder aktiviere zuerst dein Konto.',
+        en: 'Login failed. Please check your credentials or activate your account first.',
+      };
     }
 
     if (message === 'Registration could not be completed.') {
-      return this.translate.lang() === 'de'
-        ? 'Registrierung nicht möglich. Bitte überprüfe deine Angaben.'
-        : 'Registration could not be completed. Please check your details.';
-    }
-
-    if (message) {
-      return message;
-    }
-
-    if (this.translate.lang() === 'de') {
-      return action === 'login'
-        ? 'Anmeldung fehlgeschlagen. Bitte überprüfe deine Eingaben.'
-        : 'Registrierung fehlgeschlagen. Bitte überprüfe deine Eingaben.';
+      return {
+        de: 'Registrierung nicht möglich. Bitte überprüfe deine Angaben.',
+        en: 'Registration could not be completed. Please check your details.',
+      };
     }
 
     return action === 'login'
-      ? 'Login failed. Please check your credentials.'
-      : 'Registration failed. Please check your details.';
+      ? {
+          de: 'Anmeldung fehlgeschlagen. Bitte überprüfe deine Eingaben.',
+          en: 'Login failed. Please check your credentials.',
+        }
+      : {
+          de: 'Registrierung fehlgeschlagen. Bitte überprüfe deine Eingaben.',
+          en: 'Registration failed. Please check your details.',
+        };
   }
 }
