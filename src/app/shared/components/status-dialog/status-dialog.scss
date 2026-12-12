@@ -165,3 +165,49 @@
         animation: none;
     }
 }
+.status-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-language {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+
+    button {
+        padding: 2px;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.72);
+        font: inherit;
+        cursor: pointer;
+
+        &.active,
+        &:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .status-controls {
+        top: 8px;
+        right: 8px;
+        gap: 6px;
+    }
+
+    .status-close {
+        position: static;
+        padding: 2px 6px;
+        font-size: 26px;
+    }
+}
