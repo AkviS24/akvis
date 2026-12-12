@@ -175,10 +175,6 @@ export class AuthDialog {
       };
     }
 
-    if (message) {
-      return { de: message, en: message };
-    }
-
     return action === 'login'
       ? {
           de: 'Anmeldung fehlgeschlagen. Bitte überprüfe deine Eingaben.',
