@@ -38,8 +38,14 @@ export class Header {
     event.preventDefault();
     this.menuOpen = false;
     this.auth.logout().subscribe({
-      next: () => this.statusDialog.showSuccess(this.translate.t().auth.logoutSuccess),
-      error: () => this.statusDialog.showError(this.translate.t().auth.logoutFailed),
+      next: () => this.statusDialog.showSuccess({
+        de: this.translate.t().auth.logoutSuccess,
+        en: 'You have been logged out successfully.',
+      }),
+      error: () => this.statusDialog.showError({
+        de: this.translate.t().auth.logoutFailed,
+        en: 'Logout failed. The server could not end your session. Please try again.',
+      }),
     });
   }
 
