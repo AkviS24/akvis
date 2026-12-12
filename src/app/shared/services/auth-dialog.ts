@@ -2,9 +2,16 @@ import { Injectable, signal } from '@angular/core';
 
 export type AuthMode = 'login' | 'register';
 
+export type DemoProgressKey =
+  | 'progressSessionVerified'
+  | 'progressAssertionRequested'
+  | 'progressAuthorizationAccepted'
+  | 'progressCheckingStartup'
+  | 'progressReady';
+
 export interface DemoProgress {
   project: string;
-  messages: string[];
+  messages: DemoProgressKey[];
   readyUrl?: string;
   error?: string;
 }
@@ -91,13 +98,13 @@ export class AuthDialog {
     this.registrationComplete.set(true);
   }
 
-  startDemoProgress(project: string, message: string): void {
+  startDemoProgress(project: string, message: DemoProgressKey): void {
     this.demoRetryHandler = undefined;
     this.demoProgress.set({ project, messages: [message] });
     this.isOpen.set(true);
   }
 
-  updateDemoProgress(message: string): void {
+  updateDemoProgress(message: DemoProgressKey): void {
     const progress = this.demoProgress();
     if (!progress) return;
     this.demoProgress.set({
