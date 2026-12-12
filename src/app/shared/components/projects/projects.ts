@@ -3,6 +3,7 @@ import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/cor
 
 import { DemoLaunchService, PortfolioAuthenticationRequired } from '../../services/demo-launch';
 import type { DemoProject } from '../../services/demo-launch';
+import type { DemoProgressKey } from '../../services/auth-dialog';
 import { AuthDialog as AuthDialogService } from '../../services/auth-dialog';
 import { TranslationService } from '../../services/translation';
 
@@ -37,7 +38,7 @@ export class Projects {
     this.isLaunchingDemo.set(true);
     let progressStarted = false;
     this.demoLaunch
-      .launch(project, (message) => {
+      .launch(project, (message: DemoProgressKey) => {
         if (!progressStarted) {
           this.authDialog.startDemoProgress(project, message);
           progressStarted = true;
