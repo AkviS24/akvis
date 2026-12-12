@@ -8,6 +8,7 @@ export const TRANSLATIONS = {
             projects: 'Projects',
             contact: 'Contact',
             login: 'Login',
+            logout: 'Logout',
         },
         hero: {
             job: 'SOFTWARE DEVELOPER',
@@ -101,6 +102,8 @@ export const TRANSLATIONS = {
             activationSuccessMessage: 'Your account is active. You can now log in.',
             activationFailedTitle: 'Activation failed',
             activationFailedMessage: 'The activation link is invalid or expired. Please request a new activation email.',
+            logoutSuccess: 'You have been logged out successfully.',
+            logoutFailed: 'Logout failed. The server could not end your session. Please try again.',
         },
     },
     de: {
@@ -110,6 +113,7 @@ export const TRANSLATIONS = {
             projects: 'Projekte',
             contact: 'Kontakt',
             login: 'Anmelden',
+            logout: 'Abmelden',
         },
         hero: {
             job: 'SOFTWARE DEVELOPER',
@@ -203,6 +207,8 @@ export const TRANSLATIONS = {
             activationSuccessMessage: 'Dein Konto ist jetzt aktiv. Du kannst dich anmelden.',
             activationFailedTitle: 'Aktivierung fehlgeschlagen',
             activationFailedMessage: 'Der Aktivierungslink ist ungültig oder abgelaufen. Bitte fordere eine neue Aktivierungs-E-Mail an.',
+            logoutSuccess: 'Du wurdest erfolgreich abgemeldet.',
+            logoutFailed: 'Die Abmeldung ist fehlgeschlagen. Der Server konnte deine Sitzung nicht beenden. Bitte versuche es erneut.',
         },
     },
 } as const;
