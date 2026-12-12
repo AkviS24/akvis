@@ -2,9 +2,14 @@ import { Injectable, signal } from '@angular/core';
 
 export type StatusType = 'success' | 'error';
 
+export interface BilingualMessage {
+  de: string;
+  en: string;
+}
+
 export interface StatusMessage {
   type: StatusType;
-  message: string;
+  message: string | BilingualMessage;
 }
 
 @Injectable({
@@ -19,16 +24,16 @@ export class StatusDialog {
 
   private animationTimeout?: ReturnType<typeof setTimeout>;
 
-  showSuccess(message: string): void {
+  showSuccess(message: string | BilingualMessage): void {
     this.show(message, 'success', 3500);
   }
 
-  showError(message: string): void {
+  showError(message: string | BilingualMessage): void {
     this.show(message, 'error', 5000);
   }
 
   private show(
-    message: string,
+    message: string | BilingualMessage,
     type: StatusType,
     duration: number,
   ): void {
