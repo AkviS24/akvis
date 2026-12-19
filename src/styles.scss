@@ -1,9 +1,9 @@
 @use './styles/base.scss';
-/* Locally hosted Roboto Mono font files */
+
+/* Roboto Mono is reserved for terminal labels and technical metadata. */
 @import '@fontsource/roboto-mono/400.css';
 @import '@fontsource/roboto-mono/500.css';
 @import '@fontsource/roboto-mono/700.css';
-
 
 * {
     margin: 0;
@@ -11,19 +11,16 @@
     box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-    background: linear-gradient(174.25deg, #0B042D 24.9%, #1F0B80 39.2%, #0B042F 72.02%, #241085 106.54%);
-    scroll-behavior: smooth;
-    font-family: 'Roboto Mono', monospace;
+    min-height: 100vh;
+    background: #070b08;
+    color: #edf4ed;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
 }
 
 button,
 input,
-textarea {
-    font-family: inherit;
-}
-
-
-
-
+textarea { font: inherit; }
