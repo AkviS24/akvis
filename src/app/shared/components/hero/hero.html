@@ -1,18 +1,29 @@
 <section class="hero-style">
-    <section class="hero-left">
-        <div class="hero-buttons">
-            <a [routerLink]="['']" fragment="contact-component-anchor" class="contact-btn" (click)="scrollToElement('contact-component-anchor', $event)">{{ translate.t().hero.contactBtn }}</a>
-            <a [routerLink]="['']" fragment="whyMe-component-anchor" aria-label="Scroll to Why Me section" (click)="scrollToElement('whyMe-component-anchor', $event)">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 25" class="arrow-icon">
-                <path d="M5.5 2v21M1.5 6l4-4 4 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    fill="none" />
-            </svg>
+    <div class="hero-copy">
+        <div class="hero-kicker"><span class="signal-dot"></span> AK CODING <span class="kicker-divider">/</span> DEVELOPER & TECHNOLOGY</div>
+        <h1>BUILD<span>.</span> CREATE<span>.</span><br>EXPLORE<span>.</span></h1>
+        <p class="hero-subtitle">{{ translate.t().hero.job }}</p>
+
+        <article class="robotics-teaser">
+            <div class="teaser-meta"><span>FIELD NOTES // 001</span><span>ROBOTICS</span></div>
+            <h2>Wenn Software auf die echte Welt trifft.</h2>
+            <p>Arduino, Sensoren und kleine Maschinen: Ich möchte herausfinden, was entsteht, wenn Code nicht nur auf dem Bildschirm bleibt.</p>
+            <a [routerLink]="['/']" fragment="projects-component-anchor" (click)="scrollToElement('projects-component-anchor', $event)">
+                ROBOTIK-IDEEN ENTDECKEN <span aria-hidden="true">↗</span>
             </a>
+            <span class="teaser-status">ROBOTICS LAB // IN VORBEREITUNG</span>
+        </article>
+
+        <div class="hero-actions">
+            <a [routerLink]="['']" fragment="contact-component-anchor" class="contact-btn" (click)="scrollToElement('contact-component-anchor', $event)">{{ translate.t().hero.contactBtn }}</a>
+            <span class="hero-status"><span class="signal-dot"></span> SIGNAL READY</span>
         </div>
-        <div class="hero-text">
-            <h2>{{ translate.t().hero.job }}</h2>
-            <p>ASBJÖRN KURREK</p>
+    </div>
+
+    <div class="hero-portrait-wrap">
+        <div class="portrait-frame">
+            <img class="hero-image" src="/portfolio-media/pic%20(1).png" alt="Portrait">
         </div>
-    </section>
-    <img class="hero-image" src="/portfolio-media/pic%20(1).png" alt="Portrait of the portfolio owner">
+        <span class="portrait-caption">INDEPENDENT DEVELOPER <span> // </span> AK</span>
+    </div>
 </section>
