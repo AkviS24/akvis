@@ -95,7 +95,7 @@ The frontend communicates with the T95 backend through same-origin API paths:
 - `/api/auth/` for CSRF, registration, login, logout, refresh, session status and demo assertions.
 - `/permission-api/api/demo/` for the separate Permission Handler.
 
-The frontend does not contain private signing keys. The backend issues short-lived assertions; the Permission Handler must validate them and enforce the actual project grant. The required server-side handler deployment, Nginx routing and protected-project proxy rules are documented as separate deployment work. A working frontend alone does not make a demo endpoint safe to expose.
+The frontend does not contain private signing keys. The backend issues short-lived assertions; the Permission Handler validates them and enforces the user's active project grant. On the T-95, the native Permission Handler is installed behind `/permission-api/`; the separate Host Agent controls the allowlisted demo lifecycle. The KanMind live-demo routes `/kanmind/` and `/kanmind-demo-api/` are configured through the central Nginx reverse proxy. The current T-95 Administrator Handbook records the deployed state and its remaining verification items. A working frontend alone does not make a demo endpoint safe to expose.
 
 See [the demo launch integration notes](docs/demo-launch-integration.md) and the backend's [Ed25519 handoff documentation](https://github.com/AkviS24/T95-Backend/blob/main/docs/ed25519-demo-handoff.md).
 
