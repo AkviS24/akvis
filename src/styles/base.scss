@@ -1,6 +1,9 @@
-:root {
-    --orange-color: #E15544;
-    --mint-color: #02F4BF;
+ :root {
+    --orange-color: #40ff35;
+    --mint-color: #b7ffb0;
+    --surface-color: #0a160e;
+    --text-color: #edf4ed;
+    --muted-color: #a9b9aa;
 
     --container-max-width: 1440px;
     --container-padding: min(140px, 10vw);
@@ -16,5 +19,8 @@
     padding-inline: var(--container-padding);
     box-sizing: border-box;
     padding-bottom: 80px;
+}
 
+@media (max-width: 600px) {
+    :root { --container-padding: 6vw; }
 }
