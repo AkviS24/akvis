@@ -93,34 +93,34 @@
 </section>
 
 @if (isNordVpnDialogOpen()) {
-    <div class="nordvpn-ad-overlay" role="presentation" (click)="closeNordVpnDialog()" tabindex="-1">
-        <section class="nordvpn-ad-dialog" role="dialog" aria-modal="true" aria-labelledby="nordvpn-ad-dialog-title"
+    <div class="advertisement-dialog-overlay" role="presentation" (click)="closeNordVpnDialog()" tabindex="-1">
+        <section class="advertisement-dialog" role="dialog" aria-modal="true" aria-labelledby="advertisement-dialog-title"
             (click)="$event.stopPropagation()">
-            <button type="button" class="nordvpn-ad-dialog-close"
+            <button type="button" class="advertisement-dialog-close"
                 [attr.aria-label]="translate.lang() === 'de' ? 'Dialog schließen' : 'Close dialog'"
                 (click)="closeNordVpnDialog()">&times;</button>
-            <header class="nordvpn-ad-dialog-header">
+            <header class="advertisement-dialog-header">
                 <span>AK-CODING // SPONSORED</span>
-                <h2 id="nordvpn-ad-dialog-title">NordVPN</h2>
+                <h2 id="advertisement-dialog-title">NordVPN</h2>
             </header>
-            <div #nordVpnFullscreenContent class="nordvpn-ad-dialog-content">
-                <p class="nordvpn-ad-dialog-hint">
+            <div #nordVpnFullscreenContent class="advertisement-dialog-content">
+                <p class="advertisement-dialog-hint">
                     {{ translate.lang() === 'de'
                         ? 'Falls die Zielseite hier nicht angezeigt wird, öffne sie bitte in einem neuen Tab.'
                         : 'If the destination does not appear here, please open it in a new tab.' }}
                 </p>
-                <div class="nordvpn-ad-frame-wrap">
+                <div class="advertisement-dialog-frame-wrap">
                     <iframe
                         src="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
                         title="NordVPN advertising destination via AdKlick"
                         referrerpolicy="no-referrer"
                         allowfullscreen></iframe>
                 </div>
-                <div class="nordvpn-ad-dialog-actions">
-                    <button type="button" class="nordvpn-ad-dialog-action" (click)="toggleNordVpnFullscreen()">
+                <div class="advertisement-dialog-actions">
+                    <button type="button" class="advertisement-dialog-action" (click)="toggleNordVpnFullscreen()">
                         {{ translate.lang() === 'de' ? 'Vollbild' : 'Fullscreen' }}
                     </button>
-                    <a class="nordvpn-ad-dialog-action nordvpn-ad-dialog-action--secondary"
+                    <a class="advertisement-dialog-action advertisement-dialog-action--secondary"
                         href="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
                         target="_blank" rel="noopener noreferrer">
                         {{ translate.lang() === 'de' ? 'In neuem Tab öffnen' : 'Open in new tab' }}
