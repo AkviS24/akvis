@@ -135,7 +135,7 @@ void loop() {
     digitalWrite(LED, LOW);
   }
 }`;
-const AF=Object.getPrototypeOf(async function(){}).constructor,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let logT='';const log=s=>{logT=(logT+s).slice(-1500);$('#log').textContent=logT;$('#log').scrollTop=1e9};const fmt=x=>typeof x=='number'&&!Number.isInteger(x)?x.toFixed(2):x;
 function stop(){if(tok)tok.stop=true;mode={};out={}}
 $('#stop').onclick=stop;
@@ -147,18 +147,9 @@ $('#run').onclick=async()=>{
   analogWrite:(p,v)=>{v=Math.min(255,Math.max(0,v));out[p]=PWMS.includes(p)?5*v/255:(v>=128?5:0);mode[p]='o'},
   digitalRead:p=>{last=solve();return readV(p)>2.5?1:0},
   analogRead:p=>{p=p<6?p+14:p;last=solve();return Math.round(readV(p)/5*1023)},
-  delay:async ms=>{await sleep(ms);if(t.stop)throw 0},
-  millis:()=>performance.now()|0,bitRead:(v,b)=>(v>>b)&1,delayMicroseconds:()=>{},pulseIn:p=>{last=solve();const r=last.f('P'+p),s=items.find(i=>{if(i.t!='us')return false;const[v,t,e,g]=i.p.map(net).map(last.f);return e==r&&v==last.f('P5V')&&(g==last.f('PGND')||g==last.f('PGND2'))&&Object.keys(mode).some(q=>mode[q]=='o'&&last.f('P'+q)==t)});return s?Math.round(dist*58):0},abs:Math.abs,min:Math.min,max:Math.max,
-  constrain:(x,a,b)=>Math.min(b,Math.max(a,x)),map:(x,a,b,c,d)=>(x-a)*(d-c)/(b-a)+c,
-  random:(a,b)=>b===undefined?Math.floor(Math.random()*a):a+Math.floor(Math.random()*(b-a)),
+  millis:()=>performance.now()|0,bitRead:(v,b)=>(v>>b)&1,delayMicroseconds:()=>{},pulseIn:p=>{last=solve();const r=last.f('P'+p),s=items.find(i=>{if(i.t!='us')return false;const[v,t,e,g]=i.p.map(net).map(last.f);return e==r&&v==last.f('P5V')&&(g==last.f('PGND')||g==last.f('PGND2'))&&Object.keys(mode).some(q=>mode[q]=='o'&&last.f('P'+q)==t)});return s?Math.round(dist*58):0},
   Serial:{begin(){},print:x=>log(fmt(x)),println:x=>log(fmt(x)+'\n')}};
- const fn=[];let s=$('#code').value.replace(/#define\s+(\w+)\s+(.+)/g,'const $1 = $2;')
-  .replace(/\bB([01]{8})\b/g,'0b$1')
-  .replace(/\b(?:const\s+)?(?:int|byte|long|float|bool|boolean)\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{([^}]*)\}/g,'let $1 = [$2]')
-  .replace(/\b(const\s+int|unsigned\s+long|unsigned\s+int|int|long|float|byte|bool|boolean)\b(?=\s+\w+\s*(=|;|\[))/g,'let')
-  .replace(/\bvoid\s+(\w+)\s*\(([^)]*)\)/g,(m,n,p)=>{fn.push(n);return'async function '+n+'('+p.replace(/\b(?:unsigned\s+)?(?:int|long|float|byte|bool|boolean|char)\s+/g,'')+')'}).replace(/\bdelay\(/g,'await delay(');
- fn.filter(n=>n!='setup'&&n!='loop').forEach(n=>{s=s.replace(new RegExp('(?<!function\\s)\\b'+n+'\\s*\\(','g'),'await '+n+'(')});
- try{const[a,b]=await new AF(...Object.keys(api),s+'\nreturn [typeof setup=="function"?setup:null,typeof loop=="function"?loop:null]')(...Object.values(api));
-  if(a)await a();while(!t.stop){if(b)await b();await sleep(0)}}
- catch(e){if(e!==0)log('Fehler: '+e.message+'\n')}};
+ try{await window.ArduinoInterpreter.run($('#code').value,api,t)}
+ catch(e){if(tok===t){t.stop=true;mode={};out={}}log('Fehler: '+(e&&e.message?e.message:String(e))+'\n')}
+};
 draw();
