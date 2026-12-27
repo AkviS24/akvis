@@ -10,6 +10,7 @@
     '<<': 9, '>>': 9, '+': 10, '-': 10, '*': 11, '/': 11, '%': 11
   };
   const STOP = Object.freeze({ stopped: true });
+  const LIMITS = Object.freeze({ stringLength: 4096, arrayLength: 256, totalDataUnits: 8192, parserDepth: 100 });
 
   function tokenize(source) {
     if (source.length > 20000) throw new Error('Der Sketch ist zu lang (maximal 20.000 Zeichen).');
@@ -35,6 +36,7 @@
           else value += source[i++];
         }
         if (source[i] !== quote) throw new Error('Nicht abgeschlossene Zeichenkette.');
+        if (value.length > LIMITS.stringLength) throw new Error('Eine Zeichenkette ist zu lang (maximal 4.096 Zeichen).');
         i++; push('string', value); continue;
       }
       const number = source.slice(i).match(/^(?:0[xX][0-9a-fA-F]+|0[bB][01]+|(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)/);
@@ -109,21 +111,25 @@
       }
       throw new Error('Unerwarteter Ausdruck: ' + t.value);
     };
+    let prefixDepth = 0;
     const prefix = () => {
-      if (['!', '~', '+', '-', '++', '--'].includes(tokens[pos].value)) return { kind: 'unary', op: take().value, value: prefix() };
-      let node = primary();
-      while (true) {
-        if (peek('[')) { take(); const index = expression(); expect(']'); node = { kind: 'index', object: node, index }; continue; }
-        if (peek('(')) {
-          take(); const args = [];
-          if (!peek(')')) { do { args.push(expression()); if (!peek(',')) break; take(); } while (!peek(')')); }
-          expect(')'); node = { kind: 'call', callee: node, args }; continue;
+      if (++prefixDepth > LIMITS.parserDepth) { prefixDepth--; throw new Error('Der Sketch ist syntaktisch zu tief verschachtelt.'); }
+      try {
+        if (['!', '~', '+', '-', '++', '--'].includes(tokens[pos].value)) return { kind: 'unary', op: take().value, value: prefix() };
+        let node = primary();
+        while (true) {
+          if (peek('[')) { take(); const index = expression(); expect(']'); node = { kind: 'index', object: node, index }; continue; }
+          if (peek('(')) {
+            take(); const args = [];
+            if (!peek(')')) { do { args.push(expression()); if (!peek(',')) break; take(); } while (!peek(')')); }
+            expect(')'); node = { kind: 'call', callee: node, args }; continue;
+          }
+          if (peek('.')) { take(); const member = take(); if (member.type !== 'word') throw new Error('Ungültiger Methodenname.'); node = { kind: 'member', object: node, name: member.value }; continue; }
+          if (peek('++') || peek('--')) { node = { kind: 'postfix', op: take().value, target: node }; continue; }
+          break;
         }
-        if (peek('.')) { take(); const member = take(); if (member.type !== 'word') throw new Error('Ungültiger Methodenname.'); node = { kind: 'member', object: node, name: member.value }; continue; }
-        if (peek('++') || peek('--')) { node = { kind: 'postfix', op: take().value, target: node }; continue; }
-        break;
-      }
-      return node;
+        return node;
+      } finally { prefixDepth--; }
     };
     let expressionDepth = 0;
     const expression = (min = 1) => {
@@ -142,22 +148,26 @@
         return left;
       } finally { expressionDepth--; }
     };
+    let statementDepth = 0;
     const statement = () => {
-      if (peek(';')) { take(); return { kind: 'empty' }; }
-      if (peek('{')) { take(); const body = []; while (!peek('}') && tokens[pos].type !== 'eof') body.push(statement()); expect('}'); return { kind: 'block', body }; }
-      if (peek('if')) { take(); expect('('); const test = expression(); expect(')'); const yes = statement(); const no = peek('else') ? (take(), statement()) : null; return { kind: 'if', test, yes, no }; }
-      if (peek('for')) {
-        take(); expect('('); let init = null;
-        if (!peek(';')) init = isType() ? declaration(false) : { kind: 'expression', value: expression() };
-        expect(';'); const test = peek(';') ? null : expression(); expect(';'); const update = peek(')') ? null : expression(); expect(')');
-        return { kind: 'for', init, test, update, body: statement() };
-      }
-      if (peek('while')) { take(); expect('('); const test = expression(); expect(')'); return { kind: 'while', test, body: statement() }; }
-      if (peek('return')) { take(); const value = peek(';') ? null : expression(); expect(';'); return { kind: 'return', value }; }
-      if (peek('break')) { take(); expect(';'); return { kind: 'break' }; }
-      if (peek('continue')) { take(); expect(';'); return { kind: 'continue' }; }
-      if (isType()) return declaration(true);
-      const value = expression(); expect(';'); return { kind: 'expression', value };
+      if (++statementDepth > LIMITS.parserDepth) { statementDepth--; throw new Error('Der Sketch ist syntaktisch zu tief verschachtelt.'); }
+      try {
+        if (peek(';')) { take(); return { kind: 'empty' }; }
+        if (peek('{')) { take(); const body = []; while (!peek('}') && tokens[pos].type !== 'eof') body.push(statement()); expect('}'); return { kind: 'block', body }; }
+        if (peek('if')) { take(); expect('('); const test = expression(); expect(')'); const yes = statement(); const no = peek('else') ? (take(), statement()) : null; return { kind: 'if', test, yes, no }; }
+        if (peek('for')) {
+          take(); expect('('); let init = null;
+          if (!peek(';')) init = isType() ? declaration(false) : { kind: 'expression', value: expression() };
+          expect(';'); const test = peek(';') ? null : expression(); expect(';'); const update = peek(')') ? null : expression(); expect(')');
+          return { kind: 'for', init, test, update, body: statement() };
+        }
+        if (peek('while')) { take(); expect('('); const test = expression(); expect(')'); return { kind: 'while', test, body: statement() }; }
+        if (peek('return')) { take(); const value = peek(';') ? null : expression(); expect(';'); return { kind: 'return', value }; }
+        if (peek('break')) { take(); expect(';'); return { kind: 'break' }; }
+        if (peek('continue')) { take(); expect(';'); return { kind: 'continue' }; }
+        if (isType()) return declaration(true);
+        const value = expression(); expect(';'); return { kind: 'expression', value };
+      } finally { statementDepth--; }
     };
     const declaration = (withSemicolon = true) => {
       const typeInfo = parseType(), name = take();
@@ -202,6 +212,16 @@
   async function run(source, api, token) {
     const program = parse(source);
     const global = createEnvironment(null);
+    let dataUnits = 0;
+    const reserveData = units => {
+      dataUnits += units;
+      if (dataUnits > LIMITS.totalDataUnits) throw new Error('Der Sketch benötigt zu viele Daten. Bitte Zeichenketten, Arrays oder Variablen reduzieren.');
+    };
+    const validateValue = value => {
+      if (typeof value === 'string' && value.length > LIMITS.stringLength) throw new Error('Eine Zeichenkette ist zu lang (maximal 4.096 Zeichen).');
+      if (Array.isArray(value) && value.length > LIMITS.arrayLength) throw new Error('Ein Array ist zu groß (maximal 256 Einträge).');
+      return value;
+    };
     const safeDelay = ms => new Promise(resolve => {
       let done = false;
       const finish = () => { if (!done) { done = true; clearTimeout(timer); resolve(); } };
@@ -232,14 +252,20 @@
       const found = findEnvironment(env, name);
       if (!found) throw new Error('Nicht deklarierte Variable: ' + name);
       if (found.constants.has(name)) throw new Error('Konstante darf nicht geändert werden: ' + name);
-      found.values[name] = value; return value;
+      found.values[name] = validateValue(value); return value;
     };
     const evaluate = async (node, env) => {
       tick();
       switch (node.kind) {
         case 'literal': return node.value;
         case 'identifier': return get(env, node.name);
-        case 'array': { const values = []; for (const item of node.values) values.push(await evaluate(item, env)); return values; }
+        case 'array': {
+          if (node.values.length > LIMITS.arrayLength) throw new Error('Ein Array ist zu groß (maximal 256 Einträge).');
+          const values = [];
+          for (const item of node.values) values.push(await evaluate(item, env));
+          reserveData(values.length);
+          return values;
+        }
         case 'index': {
           const object = await evaluate(node.object, env), index = await evaluate(node.index, env);
           if (!Array.isArray(object) || !Number.isInteger(index) || index < 0 || index >= object.length) throw new Error('Ungültiger Array-Zugriff.');
@@ -266,7 +292,7 @@
           if (node.left.kind === 'index') {
             const object = await evaluate(node.left.object, env), index = await evaluate(node.left.index, env);
             if (!Array.isArray(object) || !Number.isInteger(index) || index < 0 || index >= object.length) throw new Error('Ungültiger Array-Zugriff.');
-            object[index] = node.op === '=' ? right : applyBinary(node.op[0], object[index], right); return object[index];
+            object[index] = validateValue(node.op === '=' ? right : applyBinary(node.op[0], object[index], right)); return object[index];
           }
           throw new Error('Dieses Ziel kann nicht beschrieben werden.');
         }
@@ -275,7 +301,7 @@
           const left = await evaluate(node.left, env);
           if (node.op === '&&') return left ? (await evaluate(node.right, env) ? 1 : 0) : 0;
           if (node.op === '||') return left ? 1 : (await evaluate(node.right, env) ? 1 : 0);
-          return applyBinary(node.op, left, await evaluate(node.right, env));
+          return validateValue(applyBinary(node.op, left, await evaluate(node.right, env)));
         }
         case 'call': {
           const args = [];
@@ -284,6 +310,7 @@
             if (!['begin', 'print', 'println'].includes(node.callee.name)) throw new Error('Serial.' + node.callee.name + '() wird nicht unterstützt.');
             const method = api.Serial && api.Serial[node.callee.name];
             if (typeof method !== 'function') throw new Error('Serial.' + node.callee.name + '() ist nicht verfügbar.');
+            args.forEach(validateValue);
             return method(...args);
           }
           if (node.callee.kind !== 'identifier') throw new Error('Nur freigegebene Arduino-Funktionen und eigene Sketch-Funktionen dürfen aufgerufen werden.');
@@ -291,14 +318,23 @@
           if (Object.prototype.hasOwnProperty.call(program.functions, name)) return callUserFunction(name, args);
           const fn = builtins[name];
           if (typeof fn !== 'function') throw new Error('Nicht freigegebener Funktionsaufruf: ' + name);
-          return fn(...args);
+          args.forEach(validateValue);
+          return validateValue(fn(...args));
         }
       }
       throw new Error('Nicht unterstützter Ausdruck.');
     };
     const applyBinary = (op, a, b) => {
       switch (op) {
-        case '+': return a + b; case '-': return a - b; case '*': return a * b;
+        case '+': {
+          const value = a + b;
+          if (typeof value === 'string') {
+            if (value.length > LIMITS.stringLength) throw new Error('Eine Zeichenkette ist zu lang (maximal 4.096 Zeichen).');
+            reserveData(value.length);
+          }
+          return value;
+        }
+        case '-': return a - b; case '*': return a * b;
         case '/': return a / b; case '%': return a % b;
         case '<': return a < b ? 1 : 0; case '<=': return a <= b ? 1 : 0;
         case '>': return a > b ? 1 : 0; case '>=': return a >= b ? 1 : 0;
@@ -323,8 +359,9 @@
           return;
         }
         case 'declare': {
-          const value = node.init ? await evaluate(node.init, env) : 0;
+          const value = validateValue(node.init ? await evaluate(node.init, env) : 0);
           if (Object.prototype.hasOwnProperty.call(env.values, node.name)) throw new Error('Variable doppelt deklariert: ' + node.name);
+          reserveData(1);
           env.values[node.name] = value;
           if (node.isConst) env.constants.add(node.name);
           return;
@@ -359,7 +396,8 @@
     async function callUserFunction(name, args) {
       if (++depth > 32) { depth--; throw new Error('Zu viele verschachtelte Funktionsaufrufe.'); }
       const fn = program.functions[name], env = createEnvironment(global);
-      fn.params.forEach((param, index) => { env.values[param] = args[index] === undefined ? 0 : args[index]; });
+      reserveData(fn.params.length);
+      fn.params.forEach((param, index) => { env.values[param] = validateValue(args[index] === undefined ? 0 : args[index]); });
       try { await execute(fn.body, env); return undefined; }
       catch (result) {
         if (result && Object.prototype.hasOwnProperty.call(result, 'returnValue')) return result.returnValue;
