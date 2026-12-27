@@ -4,10 +4,19 @@
         <h2>{{ translate.t().roboticsLab.title }}</h2>
         <p>{{ translate.t().roboticsLab.intro }}</p>
     </header>
-    <div class="simulator-shell">
+    <div class="simulator-shell" #simulatorShell>
         <div class="simulator-shell-bar">
-            <span><i class="simulator-status-dot"></i>{{ translate.t().roboticsLab.simulatorLabel }}</span>
-            <span>{{ translate.t().roboticsLab.simulatorStatus }}</span>
+            <div class="simulator-shell-meta">
+                <span><i class="simulator-status-dot"></i>{{ translate.t().roboticsLab.simulatorLabel }}</span>
+                <span>{{ translate.t().roboticsLab.simulatorStatus }}</span>
+            </div>
+            <button
+                type="button"
+                class="fullscreen-button"
+                (click)="toggleFullscreen()"
+                [attr.aria-pressed]="isFullscreen">
+                {{ isFullscreen ? translate.t().roboticsLab.exitFullscreen : translate.t().roboticsLab.fullscreen }}
+            </button>
         </div>
         <iframe class="simulator-frame"
             src="/arduino-playgrounds/index.html"

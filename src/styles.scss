@@ -15,7 +15,14 @@ html { scroll-behavior: smooth; }
 
 body {
     min-height: 100vh;
-    background: #070b08;
+    background-color: #020805;
+    background-image:
+        linear-gradient(rgba(2, 8, 4, .22), rgba(2, 8, 4, .22)),
+        url('/img/portfolio-background.png');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
     color: #edf4ed;
     font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
@@ -24,3 +31,7 @@ body {
 button,
 input,
 textarea { font: inherit; }
+
+@media (max-width: 700px) {
+    body { background-attachment: scroll; }
+}

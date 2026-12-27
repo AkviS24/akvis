@@ -1,9 +1,1 @@
 :host { display: block; min-height: 100vh; }
-.brand-banner { position: relative; display: block; width: 100%; height: clamp(112px, 15vw, 190px); overflow: hidden; border-bottom: 1px solid rgba(64,255,53,.42); background: #06130d; }
-.brand-banner::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg,rgba(2,8,4,.72),rgba(2,8,4,.12) 65%,rgba(2,8,4,.4)); pointer-events: none; }
-.brand-banner-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
-.brand-banner-overlay { position: absolute; z-index: 1; left: max(5vw,calc((100vw - 1440px)/2 + 48px)); bottom: 18px; display: flex; align-items: center; gap: 14px; color: #f0f7ef; text-shadow: 0 2px 12px #000; }
-.brand-banner-overlay img { width: 52px; height: 52px; border: 1px solid rgba(64,255,53,.8); border-radius: 50%; object-fit: cover; box-shadow: 0 0 18px rgba(64,255,53,.25); }
-.brand-banner-overlay strong { display: block; font-family: "Roboto Mono",monospace; font-size: clamp(17px,2vw,24px); letter-spacing: .08em; }
-.brand-banner-overlay span { display: block; margin-top: 4px; color: #b6d9b2; font-family: "Roboto Mono",monospace; font-size: clamp(8px,.9vw,10px); letter-spacing: .08em; }
-@media (max-width:600px) { .brand-banner { height:118px; } .brand-banner-overlay { left:16px; bottom:12px; gap:9px; } .brand-banner-overlay img { width:38px; height:38px; } .brand-banner-overlay span { max-width:220px; line-height:1.4; } }

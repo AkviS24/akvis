@@ -85,10 +85,19 @@ src/
   styles.scss              Global styles
 public/
   favicon.svg               Custom portfolio favicon
-  img/                      Portfolio images and icons
+  img/                      Portfolio images, icons and branded background
 docs/
   demo-launch-integration.md
 ```
+
+## Visual design
+
+The site-wide background uses the dark green grid artwork from
+`AkviS24/AkviS24/assets/Dokumentenvorlage mit eigenem Farbdesign.png`,
+stored locally as `public/img/portfolio-background.png`. A subtle dark
+overlay preserves contrast and keeps text readable. The header banner is
+integrated into the navigation area; the separate `<AK>` wordmark has been
+removed because the banner already contains the AK CODING name.
 
 ## Arduino Robotics Lab
 
@@ -101,9 +110,11 @@ The simulator runs inside an iframe with the `sandbox="allow-scripts"`
 attribute and without `allow-same-origin`. Its own Content Security Policy
 blocks network connections and limits script/style loading to the portfolio
 origin (plus the local Angular development origin). This keeps sketch execution
-away from the portfolio DOM, browser session and backend. The simulator remains
-an educational prototype with simplified electrical models and a limited
-Arduino-like interpreter; it is not a full Arduino compiler or circuit solver.
+away from the portfolio DOM, browser session and backend. The fullscreen
+control applies to the outer simulator shell; it does not grant the iframe
+additional browser permissions. The simulator remains an educational prototype
+with simplified electrical models and a limited Arduino-like interpreter; it
+is not a full Arduino compiler or circuit solver.
 
 ## Authentication and live demos
 

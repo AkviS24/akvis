@@ -7,6 +7,8 @@ export const TRANSLATIONS = {
             intro: 'A small interactive electronics playground: place components, connect the circuit and explore how code changes the behaviour of a circuit.',
             simulatorLabel: 'ARDUINO CIRCUIT SIMULATOR',
             simulatorStatus: 'BROWSER EXPERIMENT // ACTIVE',
+            fullscreen: 'ENTER FULLSCREEN',
+            exitFullscreen: 'EXIT FULLSCREEN',
             safetyNote: 'Educational prototype with simplified electrical models. Sketches run in an isolated frame and cannot access the portfolio session or its backend.',
         },
         nav: {
@@ -128,6 +130,8 @@ export const TRANSLATIONS = {
             intro: 'Ein interaktiver Elektronik-Spielplatz: Platziere Bauteile, verbinde den Stromkreis und entdecke, wie Programmcode das Verhalten einer Schaltung verändert.',
             simulatorLabel: 'ARDUINO-SCHALTUNGSSIMULATOR',
             simulatorStatus: 'BROWSER-EXPERIMENT // AKTIV',
+            fullscreen: 'VOLLBILD AKTIVIEREN',
+            exitFullscreen: 'VOLLBILD VERLASSEN',
             safetyNote: 'Lernprototyp mit vereinfachten elektrischen Modellen. Sketches laufen in einem isolierten Frame und erhalten keinen Zugriff auf die Portfolio-Sitzung oder das Backend.',
         },
         nav: {
