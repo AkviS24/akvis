@@ -25,7 +25,6 @@
         <div class="ad-consent__message">
             <h2 id="ad-consent-title">{{ translate.lang() === 'de' ? 'Anzeige' : 'Advertisement' }}</h2>
         </div>
-        <div #adContainer class="ad-consent__ad" aria-label="Advertisement"></div>
         <button type="button" class="ad-consent__text-button" (click)="revoke()">
             {{ translate.lang() === 'de' ? 'Einwilligung widerrufen' : 'Withdraw consent' }}
         </button>
@@ -39,5 +38,5 @@
         </button>
     }
 
-    <div #adContainer class="ad-consent__ad" [hidden]="choice() !== 'accepted' && choice() !== 'unknown'"></div>
+    <div #adContainer class="ad-consent__ad" [hidden]="choice() !== 'accepted'"></div>
 </section>
