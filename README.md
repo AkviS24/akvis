@@ -4,7 +4,7 @@ An Angular portfolio website presenting my profile, skills, projects, references
 
 ## Technology
 
-- Angular 21
+- Angular 22
 - TypeScript
 - SCSS
 - RxJS
@@ -76,10 +76,12 @@ src/
   app/
     layout/                 Header and footer
     shared/
-      components/           Hero, profile, skills, projects, contact and dialogs
+      components/           Hero, Arduino Robotics Lab, skills, projects, contact and dialogs
       pages/                Main page, legal notice, privacy policy and password reset
       services/             Authentication, demo launch, dialogs and translations
   index.html                Browser title and favicon reference
+  public/
+    arduino-playgrounds/     Static simulator page, styles and simulation logic
   styles.scss              Global styles
 public/
   favicon.svg               Custom portfolio favicon
@@ -87,6 +89,21 @@ public/
 docs/
   demo-launch-integration.md
 ```
+
+## Arduino Robotics Lab
+
+The homepage embeds the Arduino Breadboard Simulator from the separate
+[SimulierterArduinoSchaltungstester](https://github.com/AkviS24/SimulierterArduinoSchaltungstester)
+project. Its static page is copied into `public/arduino-playgrounds/` so it is
+served with the Angular build.
+
+The simulator runs inside an iframe with the `sandbox="allow-scripts"`
+attribute and without `allow-same-origin`. Its own Content Security Policy
+blocks network connections and limits script/style loading to the portfolio
+origin (plus the local Angular development origin). This keeps sketch execution
+away from the portfolio DOM, browser session and backend. The simulator remains
+an educational prototype with simplified electrical models and a limited
+Arduino-like interpreter; it is not a full Arduino compiler or circuit solver.
 
 ## Authentication and live demos
 
