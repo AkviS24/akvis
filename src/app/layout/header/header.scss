@@ -71,6 +71,7 @@
     padding-inline: max(var(--container-padding), calc((100vw - 1440px) / 2 + 48px));
     box-sizing: border-box;
     background: rgba(3, 12, 7, .96);
+    box-shadow: 0 -10px 0 rgba(3, 12, 7, .96);
     border-bottom: 1px solid rgba(64, 255, 53, .28);
 }
 
@@ -159,7 +160,7 @@
     .brand-banner { height: 112px; }
     .brand-banner-overlay { left: 16px; bottom: 9px; gap: 9px; }
     .brand-banner-overlay span { max-width: 235px; line-height: 1.4; }
-    .nav-row { min-height: 64px; }
+    .nav-row { min-height: 64px; box-shadow: 0 -7px 0 rgba(3, 12, 7, .96); }
     .nav-links.open { top: 176px; }
     .lang-buttons:not(.mobile-lang) { display: none; }
 }
