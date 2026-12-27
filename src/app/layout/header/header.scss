@@ -39,7 +39,7 @@
     position: absolute;
     z-index: 1;
     left: max(5vw, calc((100vw - 1440px) / 2 + 48px));
-    bottom: 12px;
+    bottom: 18px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -158,7 +158,7 @@
 
 @media (max-width: 600px) {
     .brand-banner { height: 112px; }
-    .brand-banner-overlay { left: 16px; bottom: 9px; gap: 9px; }
+    .brand-banner-overlay { left: 16px; bottom: 15px; gap: 9px; }
     .brand-banner-overlay span { max-width: 235px; line-height: 1.4; }
     .nav-row { min-height: 64px; box-shadow: 0 -7px 0 rgba(3, 12, 7, .96); }
     .nav-links.open { top: 176px; }
