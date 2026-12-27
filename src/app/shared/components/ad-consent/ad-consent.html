@@ -1,0 +1,43 @@
+<section id="ad-preferences" class="ad-consent" aria-labelledby="ad-consent-title">
+    <div class="ad-consent__eyebrow">AK-CODING // SPONSORED</div>
+
+    @if (choice() === 'unknown') {
+        <div class="ad-consent__message">
+            @if (translate.lang() === 'de') {
+                <h2 id="ad-consent-title">Unterstütze dieses Portfolio</h2>
+                <p>An dieser Stelle kann eine einzelne Anzeige von AdKlick erscheinen. Dafür wird erst nach deiner Zustimmung eine Verbindung zum Werbeanbieter hergestellt. Dabei können Cookies oder vergleichbare Technologien eingesetzt werden.</p>
+                <p>Du kannst die Anzeige ablehnen oder deine Entscheidung später ändern.</p>
+            } @else {
+                <h2 id="ad-consent-title">Support this portfolio</h2>
+                <p>A single AdKlick advertisement may appear here. A connection to the advertising provider is established only after you give consent. Cookies or similar technologies may be used.</p>
+                <p>You can decline the advertisement or change your decision later.</p>
+            }
+        </div>
+        <div class="ad-consent__actions">
+            <button type="button" class="ad-consent__button ad-consent__button--primary" (click)="accept()">
+                {{ translate.lang() === 'de' ? 'Werbung erlauben' : 'Allow advertising' }}
+            </button>
+            <button type="button" class="ad-consent__button" (click)="reject()">
+                {{ translate.lang() === 'de' ? 'Ablehnen' : 'Decline' }}
+            </button>
+        </div>
+    } @else if (choice() === 'accepted') {
+        <div class="ad-consent__message">
+            <h2 id="ad-consent-title">{{ translate.lang() === 'de' ? 'Anzeige' : 'Advertisement' }}</h2>
+        </div>
+        <div #adContainer class="ad-consent__ad" aria-label="Advertisement"></div>
+        <button type="button" class="ad-consent__text-button" (click)="revoke()">
+            {{ translate.lang() === 'de' ? 'Einwilligung widerrufen' : 'Withdraw consent' }}
+        </button>
+    } @else {
+        <div class="ad-consent__message">
+            <h2 id="ad-consent-title">{{ translate.lang() === 'de' ? 'Werbung deaktiviert' : 'Advertising disabled' }}</h2>
+            <p>{{ translate.lang() === 'de' ? 'Es wird keine AdKlick-Anzeige geladen.' : 'No AdKlick advertisement is being loaded.' }}</p>
+        </div>
+        <button type="button" class="ad-consent__text-button" (click)="reopenSettings()">
+            {{ translate.lang() === 'de' ? 'Einstellungen ändern' : 'Change settings' }}
+        </button>
+    }
+
+    <div #adContainer class="ad-consent__ad" [hidden]="choice() !== 'accepted' && choice() !== 'unknown'"></div>
+</section>
