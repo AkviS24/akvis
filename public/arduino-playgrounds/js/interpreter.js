@@ -346,7 +346,9 @@
     };
     const update = async (target, op, env, postfix) => {
       if (target.kind !== 'identifier') throw new Error('++/-- ist hier nur für Variablen erlaubt.');
-      const old = get(env, target.name), value = old + (op === '++' ? 1 : -1);
+      const old = get(env, target.name);
+      if (typeof old !== 'number') throw new Error('++/-- ist nur für numerische Variablen erlaubt.');
+      const value = old + (op === '++' ? 1 : -1);
       set(env, target.name, value); return postfix ? old : value;
     };
     const execute = async (node, env) => {
