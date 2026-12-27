@@ -4,14 +4,11 @@
         <h1>BUILD<span>.</span> CREATE<span>.</span><br>EXPLORE<span>.</span></h1>
         <p class="hero-subtitle">{{ translate.t().hero.job }}</p>
 
-        <article class="robotics-teaser">
+        <article class="robotics-teaser" id="robotics-lab-component-anchor">
             <div class="teaser-meta"><span>FIELD NOTES // 001</span><span>ROBOTICS</span></div>
-            <h2>Wenn Software auf die echte Welt trifft.</h2>
-            <p>Arduino, Sensoren und kleine Maschinen: Ich möchte herausfinden, was entsteht, wenn Code nicht nur auf dem Bildschirm bleibt.</p>
-            <a [routerLink]="['/']" fragment="projects-component-anchor" (click)="scrollToElement('projects-component-anchor', $event)">
-                ROBOTIK-IDEEN ENTDECKEN <span aria-hidden="true">↗</span>
-            </a>
-            <span class="teaser-status">ROBOTICS LAB // IN VORBEREITUNG</span>
+            <h2>{{ translate.t().roboticsLab.title }}</h2>
+            <p>{{ translate.t().roboticsLab.intro }}</p>
+            <app-arduino-simulator></app-arduino-simulator>
         </article>
 
         <div class="hero-actions">

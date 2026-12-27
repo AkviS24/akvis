@@ -1,30 +1,17 @@
-<section class="robotics-lab">
-    <header class="robotics-lab-heading">
-        <div class="robotics-lab-eyebrow"><span class="signal-dot"></span> AK CODING / ROBOTICS LAB</div>
-        <h2>{{ translate.t().roboticsLab.title }}</h2>
-        <p>{{ translate.t().roboticsLab.intro }}</p>
-    </header>
+<div class="robotics-lab">
     <div class="simulator-shell" #simulatorShell>
         <div class="simulator-shell-bar">
             <div class="simulator-shell-meta">
                 <span><i class="simulator-status-dot"></i>{{ translate.t().roboticsLab.simulatorLabel }}</span>
                 <span>{{ translate.t().roboticsLab.simulatorStatus }}</span>
             </div>
-            <button
-                type="button"
-                class="fullscreen-button"
-                (click)="toggleFullscreen()"
-                [attr.aria-pressed]="isFullscreen">
+            <button type="button" class="fullscreen-button" (click)="toggleFullscreen()" [attr.aria-pressed]="isFullscreen">
                 {{ isFullscreen ? translate.t().roboticsLab.exitFullscreen : translate.t().roboticsLab.fullscreen }}
             </button>
         </div>
-        <iframe class="simulator-frame"
-            src="/arduino-playgrounds/index.html"
+        <iframe class="simulator-frame" src="/arduino-playgrounds/index.html"
             title="Interaktiver Arduino-Breadboard-Schaltungssimulator"
-            sandbox="allow-scripts"
-            loading="lazy"
-            referrerpolicy="no-referrer">
-        </iframe>
+            sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe>
     </div>
     <p class="simulator-safety-note">{{ translate.t().roboticsLab.safetyNote }}</p>
-</section>
+</div>

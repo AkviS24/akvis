@@ -3,11 +3,11 @@ export type Lang = 'de' | 'en';
 export const TRANSLATIONS = {
     en: {
         roboticsLab: {
-            title: 'Build. Wire. Experiment.',
-            intro: 'A small interactive electronics playground: place components, connect the circuit and explore how code changes the behaviour of a circuit.',
-            simulatorLabel: 'ARDUINO CIRCUIT SIMULATOR',
-            simulatorStatus: 'BROWSER EXPERIMENT // ACTIVE',
-            fullscreen: 'ENTER FULLSCREEN',
+            title: 'When software meets the real world.',
+            intro: 'Arduino, sensors and small machines: I want to explore what happens when code moves beyond the screen.',
+            simulatorLabel: 'INTERACTIVE CIRCUIT',
+            simulatorStatus: 'LIVE PREVIEW // SANDBOXED',
+            fullscreen: 'FULLSCREEN',
             exitFullscreen: 'EXIT FULLSCREEN',
             safetyNote: 'Educational prototype with simplified electrical models. Sketches run in an isolated frame and cannot access the portfolio session or its backend.',
         },
@@ -126,11 +126,11 @@ export const TRANSLATIONS = {
     },
     de: {
         roboticsLab: {
-            title: 'Build. Wire. Experiment.',
-            intro: 'Ein interaktiver Elektronik-Spielplatz: Platziere Bauteile, verbinde den Stromkreis und entdecke, wie Programmcode das Verhalten einer Schaltung verändert.',
-            simulatorLabel: 'ARDUINO-SCHALTUNGSSIMULATOR',
-            simulatorStatus: 'BROWSER-EXPERIMENT // AKTIV',
-            fullscreen: 'VOLLBILD AKTIVIEREN',
+            title: 'Wenn Software auf die echte Welt trifft.',
+            intro: 'Arduino, Sensoren und kleine Maschinen: Ich möchte herausfinden, was entsteht, wenn Code nicht nur auf dem Bildschirm bleibt.',
+            simulatorLabel: 'INTERAKTIVE SCHALTUNG',
+            simulatorStatus: 'LIVE-VORSCHAU // ISOLIERT',
+            fullscreen: 'VOLLBILD',
             exitFullscreen: 'VOLLBILD VERLASSEN',
             safetyNote: 'Lernprototyp mit vereinfachten elektrischen Modellen. Sketches laufen in einem isolierten Frame und erhalten keinen Zugriff auf die Portfolio-Sitzung oder das Backend.',
         },

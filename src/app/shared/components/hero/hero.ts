@@ -1,10 +1,11 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslationService } from '../../services/translation';
+import { ArduinoSimulator } from '../arduino-simulator/arduino-simulator';
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterModule],
+  imports: [RouterModule, ArduinoSimulator],
   templateUrl: './hero.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hero.scss',

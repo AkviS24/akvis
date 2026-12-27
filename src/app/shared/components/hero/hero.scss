@@ -76,9 +76,11 @@
 }
 
 .robotics-teaser {
-    max-width: 680px;
-    margin-top: 38px;
-    padding: 22px 24px 20px;
+    width: 100%;
+    max-width: 760px;
+    box-sizing: border-box;
+    margin-top: 32px;
+    padding: 20px 22px 18px;
     border: 1px solid rgba(64, 255, 53, .28);
     border-left: 3px solid #40ff35;
     background: linear-gradient(110deg, rgba(8, 29, 17, .94), rgba(7, 16, 11, .72));
@@ -94,17 +96,22 @@
 .robotics-teaser h2 {
     margin-top: 16px;
     color: #f0f5f0;
-    font-size: clamp(20px, 2.4vw, 29px);
+    font-size: clamp(20px, 2.2vw, 27px);
     font-weight: 650;
     letter-spacing: -.035em;
 }
 
 .robotics-teaser p {
     max-width: 590px;
-    margin-top: 10px;
+    margin-top: 8px;
     color: #b9c9bb;
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.robotics-teaser app-arduino-simulator {
+    display: block;
+    margin-top: 16px;
 }
 
 .robotics-teaser a {
@@ -208,7 +215,7 @@
         padding: 48px 0 58px;
     }
     .hero-portrait-wrap { width: 190px; }
-    .robotics-teaser { padding: 18px; margin-top: 28px; }
+    .robotics-teaser { padding: 16px; margin-top: 28px; }
     .hero-actions { flex-wrap: wrap; }
 }
 
