@@ -5,13 +5,7 @@
     <div class="spacer"></div>
     <section class="projects-container">
         <article class="projects --first-element nordvpn-project">
-            @if (nordVpnAdConsent()) {
-                <img class="project-image project-image--banner" src="/img/NordVPN.jpg" alt="NordVPN advertisement banner">
-            } @else {
-                <div class="project-image project-image--banner project-image--placeholder" role="img" [attr.aria-label]="translate.t().projects.nordVpnConsentNote">
-                    <span>AK-CODING // SPONSORED</span>
-                </div>
-            }
+            <img class="project-image project-image--banner" src="/img/NordVPN.jpg" alt="NordVPN advertisement banner">
             <article class="project-info-right">
                 <article class="top-layout">
                     <div class="project-headline-container">
@@ -23,15 +17,8 @@
                 </article>
                 <article class="bottom-layout">
                     <h5>{{ translate.t().projects.nordVpnDescription }}</h5>
-                    <p class="nordvpn-consent-note">{{ translate.t().projects.nordVpnConsentNote }}</p>
                     <div class="project-button-container">
-                        @if (nordVpnAdConsent()) {
-                            <a class="git-hub-button" href="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0" target="_blank" rel="noopener noreferrer">{{ translate.t().projects.nordVpnVisit }}</a>
-                            <button type="button" class="live-test-button" (click)="revokeNordVpnAdConsent()">{{ translate.t().projects.nordVpnRevoke }}</button>
-                        } @else {
-                            <button type="button" class="git-hub-button" disabled>{{ translate.t().projects.nordVpnVisit }}</button>
-                            <button type="button" class="live-test-button" (click)="acceptNordVpnAd()">{{ translate.t().projects.nordVpnAllow }}</button>
-                        }
+                        <a class="git-hub-button" href="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0" target="_blank" rel="noopener noreferrer">{{ translate.t().projects.nordVpnVisit }}</a>
                     </div>
                 </article>
             </article>
