@@ -22,5 +22,54 @@
             <img class="hero-image" src="/img/portfolio-portrait.png" alt="Portrait">
         </div>
         <span class="portrait-caption">INDEPENDENT DEVELOPER <span> // </span> AK</span>
+        <button type="button" class="adklick-banner-trigger" (click)="openAdDialog()"
+            [attr.aria-label]="translate.lang() === 'de' ? 'AdKlick-Werbebanner öffnen' : 'Open AdKlick advertisement'">
+            <picture>
+                <source media="(max-width: 800px)" srcset="https://media.adklick.net/banner/ak_156x60_1.gif">
+                <img src="https://media.adklick.net/banner/ak_234x60_1.gif"
+                    alt="AK-CODING sponsored banner" width="234" height="60" loading="eager" decoding="async">
+            </picture>
+        </button>
     </div>
 </section>
+
+@if (isAdDialogOpen()) {
+    <div class="adklick-overlay" role="presentation" (click)="closeAdDialog()" tabindex="-1">
+        <section class="adklick-dialog" role="dialog" aria-modal="true" aria-labelledby="adklick-dialog-title"
+            (click)="$event.stopPropagation()">
+            <button type="button" class="adklick-dialog-close"
+                [attr.aria-label]="translate.lang() === 'de' ? 'Dialog schließen' : 'Close dialog'"
+                (click)="closeAdDialog()">&times;</button>
+            <header class="adklick-dialog-header">
+                <span>AK-CODING // SPONSORED</span>
+                <h2 id="adklick-dialog-title">
+                    {{ translate.lang() === 'de' ? 'Werbepartner' : 'Advertising partner' }}
+                </h2>
+            </header>
+            <div #adklickFullscreenContent class="adklick-dialog-content">
+                <p class="adklick-dialog-hint">
+                    {{ translate.lang() === 'de'
+                        ? 'Falls die Zielseite hier nicht angezeigt wird, öffne sie bitte in einem neuen Tab.'
+                        : 'If the destination does not appear here, please open it in a new tab.' }}
+                </p>
+                <div class="adklick-frame-wrap">
+                    <iframe
+                        src="https://partners.adklick.net/tracking.php?id=2&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
+                        title="AdKlick tracked advertising destination"
+                        referrerpolicy="no-referrer"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="adklick-dialog-actions">
+                    <button type="button" class="adklick-dialog-action" (click)="toggleFullscreen()">
+                        {{ translate.lang() === 'de' ? 'Vollbild' : 'Fullscreen' }}
+                    </button>
+                    <a class="adklick-dialog-action adklick-dialog-action--secondary"
+                        href="https://partners.adklick.net/tracking.php?id=2&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
+                        target="_blank" rel="noopener noreferrer">
+                        {{ translate.lang() === 'de' ? 'In neuem Tab öffnen' : 'Open in new tab' }}
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+}
