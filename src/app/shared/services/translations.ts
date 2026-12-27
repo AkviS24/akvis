@@ -2,8 +2,15 @@ export type Lang = 'de' | 'en';
 
 export const TRANSLATIONS = {
     en: {
+        roboticsLab: {
+            title: 'Build. Wire. Experiment.',
+            intro: 'A small interactive electronics playground: place components, connect the circuit and explore how code changes the behaviour of a circuit.',
+            simulatorLabel: 'ARDUINO CIRCUIT SIMULATOR',
+            simulatorStatus: 'BROWSER EXPERIMENT // ACTIVE',
+            safetyNote: 'Educational prototype with simplified electrical models. Sketches run in an isolated frame and cannot access the portfolio session or its backend.',
+        },
         nav: {
-            whyMe: 'Why Me?',
+            roboticsLab: 'Robotics Lab',
             skills: 'Skills',
             projects: 'Projects',
             contact: 'Contact',
@@ -116,8 +123,15 @@ export const TRANSLATIONS = {
         },
     },
     de: {
+        roboticsLab: {
+            title: 'Build. Wire. Experiment.',
+            intro: 'Ein interaktiver Elektronik-Spielplatz: Platziere Bauteile, verbinde den Stromkreis und entdecke, wie Programmcode das Verhalten einer Schaltung verändert.',
+            simulatorLabel: 'ARDUINO-SCHALTUNGSSIMULATOR',
+            simulatorStatus: 'BROWSER-EXPERIMENT // AKTIV',
+            safetyNote: 'Lernprototyp mit vereinfachten elektrischen Modellen. Sketches laufen in einem isolierten Frame und erhalten keinen Zugriff auf die Portfolio-Sitzung oder das Backend.',
+        },
         nav: {
-            whyMe: 'Warum ich?',
+            roboticsLab: 'Robotics Lab',
             skills: 'Skills',
             projects: 'Projekte',
             contact: 'Kontakt',

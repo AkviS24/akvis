@@ -1,0 +1,14 @@
+.robotics-lab { position:relative; padding:clamp(54px,7vw,92px) 0 76px; }
+.robotics-lab::before { position:absolute; z-index:-1; inset:0 -8vw; content:""; background:linear-gradient(rgba(67,255,54,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(67,255,54,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 0,rgba(26,132,43,.14),transparent 68%); background-size:34px 34px,34px 34px,auto; border-top:1px solid rgba(64,255,53,.16); border-bottom:1px solid rgba(64,255,53,.22); mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); }
+.robotics-lab-heading { max-width:780px; margin:0 auto 34px; text-align:center; }
+.robotics-lab-eyebrow { display:flex; justify-content:center; align-items:center; gap:10px; color:#8de987; font:11px/1.4 "Roboto Mono",monospace; letter-spacing:.14em; }
+.signal-dot,.simulator-status-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#40ff35; box-shadow:0 0 12px rgba(64,255,53,.8); }
+.robotics-lab-heading h2 { margin-top:18px; color:#f0f7ef; font-size:clamp(30px,4.5vw,52px); font-weight:700; letter-spacing:-.055em; }
+.robotics-lab-heading p { margin:14px auto 0; max-width:700px; color:#b8cbb9; font-size:16px; line-height:1.75; }
+.simulator-shell { overflow:hidden; border:1px solid rgba(64,255,53,.42); border-radius:12px; background:#020a04; box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 32px rgba(34,255,60,.08); }
+.simulator-shell-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:42px; padding:10px 16px; border-bottom:1px solid rgba(64,255,53,.2); background:#06140a; color:#8dbb89; font:10px/1.4 "Roboto Mono",monospace; letter-spacing:.08em; }
+.simulator-shell-bar span:first-child { display:flex; align-items:center; gap:9px; color:#d8f6d5; }
+.simulator-status-dot { width:6px; height:6px; }
+.simulator-frame { display:block; width:100%; height:1320px; border:0; background:#020a04; }
+.simulator-safety-note { max-width:900px; margin:14px auto 0; color:#78927a; font:10px/1.7 "Roboto Mono",monospace; text-align:center; }
+@media (max-width:700px) { .robotics-lab { padding-block:42px 54px; } .robotics-lab-heading p { font-size:14px; } .simulator-shell-bar { align-items:flex-start; flex-direction:column; } .simulator-frame { height:1380px; } }

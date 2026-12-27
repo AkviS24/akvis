@@ -1,0 +1,21 @@
+<section class="robotics-lab">
+    <header class="robotics-lab-heading">
+        <div class="robotics-lab-eyebrow"><span class="signal-dot"></span> AK CODING / ROBOTICS LAB</div>
+        <h2>{{ translate.t().roboticsLab.title }}</h2>
+        <p>{{ translate.t().roboticsLab.intro }}</p>
+    </header>
+    <div class="simulator-shell">
+        <div class="simulator-shell-bar">
+            <span><i class="simulator-status-dot"></i>{{ translate.t().roboticsLab.simulatorLabel }}</span>
+            <span>{{ translate.t().roboticsLab.simulatorStatus }}</span>
+        </div>
+        <iframe class="simulator-frame"
+            src="/arduino-playgrounds/index.html"
+            title="Interaktiver Arduino-Breadboard-Schaltungssimulator"
+            sandbox="allow-scripts"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </iframe>
+    </div>
+    <p class="simulator-safety-note">{{ translate.t().roboticsLab.safetyNote }}</p>
+</section>

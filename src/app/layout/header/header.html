@@ -2,7 +2,7 @@
     <nav class="nav-bar" aria-label="Main navigation">
         <p>&lt;AK&gt;</p>
         <div class="nav-links" id="primary-navigation" [class.open]="menuOpen">
-            <a class="nav-link" [routerLink]="['/']" fragment="whyMe-component-anchor" (click)="scrollToElement('whyMe-component-anchor', $event)">{{ translate.t().nav.whyMe }}</a>
+            <a class="nav-link" [routerLink]="['/']" fragment="robotics-lab-component-anchor" (click)="scrollToElement('robotics-lab-component-anchor', $event)">{{ translate.t().nav.roboticsLab }}</a>
             <a class="nav-link" [routerLink]="['/']" fragment="skills-component-anchor" (click)="scrollToElement('skills-component-anchor', $event)">{{ translate.t().nav.skills }}</a>
             <a class="nav-link" [routerLink]="['/']" fragment="projects-component-anchor" (click)="scrollToElement('projects-component-anchor', $event)">{{ translate.t().nav.projects }}</a>
             <a class="nav-link" [routerLink]="['/']" fragment="contact-component-anchor" (click)="scrollToElement('contact-component-anchor', $event)">{{ translate.t().nav.contact }}</a>
@@ -25,9 +25,7 @@
             <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="setLang('en')" aria-label="Switch to English"><h6>EN</h6></button>
         </div>
         <button type="button" class="burger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen" aria-controls="primary-navigation">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
         </button>
     </div>
 </header>
