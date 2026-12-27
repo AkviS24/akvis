@@ -75,16 +75,17 @@
 .nav-links { display: flex; gap: clamp(16px, 2.4vw, 34px); align-items: center; }
 
 .nav-link {
-    color: #c3d2c3;
-    font-size: 15px;
-    font-weight: 550;
+    color: #e2f0e1;
+    font-size: 18px;
+    font-weight: 650;
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    transition: color .2s ease;
+    letter-spacing: .015em;
+    transition: color .2s ease, text-shadow .2s ease;
 }
-.nav-link:hover { color: #54ff48; }
+.nav-link:hover { color: #54ff48; text-shadow: 0 0 12px rgba(84, 255, 72, .35); }
 
 .header-right { display: flex; align-items: center; gap: 16px; }
 .lang-buttons { display: flex; gap: 8px; align-items: center; color: #66836a; }
@@ -127,7 +128,7 @@
 
 @media (max-width: 1100px) {
     .nav-links { gap: 18px; }
-    .nav-link { font-size: 14px; }
+    .nav-link { font-size: 17px; }
 }
 
 @media (max-width: 900px) {
@@ -147,14 +148,13 @@
         background: rgba(5, 14, 8, .98);
         border-bottom: 1px solid rgba(64, 255, 53, .3);
     }
-    .nav-links.open .nav-link { font-size: 18px; }
+    .nav-links.open .nav-link { font-size: 19px; }
     .nav-links.open .mobile-lang { display: flex; }
 }
 
 @media (max-width: 600px) {
     .brand-banner { height: 112px; }
     .brand-banner-overlay { left: 16px; bottom: 9px; gap: 9px; }
-    .brand-banner-overlay img { width: 36px; height: 36px; }
     .brand-banner-overlay span { max-width: 235px; line-height: 1.4; }
     .nav-row { min-height: 64px; }
     .nav-links.open { top: 176px; }
