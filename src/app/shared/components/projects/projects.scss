@@ -49,25 +49,6 @@
                 background: #07110b;
             }
 
-            .project-image--placeholder {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 24px;
-                color: var(--mint-color);
-                font-family: 'Roboto Mono', monospace;
-                font-size: clamp(14px, 2vw, 20px);
-                letter-spacing: 0.08em;
-                text-align: center;
-            }
-
-            .nordvpn-consent-note {
-                margin-top: -28px;
-                color: rgba(183, 255, 176, 0.78);
-                font-size: 13px;
-                line-height: 1.55;
-            }
-
 
             &.--first-element,
             &.--third-element {
