@@ -4,22 +4,34 @@
     </article>
     <div class="spacer"></div>
     <section class="projects-container">
-        <article class="projects --first-element">
-            <img class="project-image" src="img/Component 1 4.png" alt="Join Kanban Board">
+        <article class="projects --first-element nordvpn-project">
+            @if (nordVpnAdConsent()) {
+                <img class="project-image project-image--banner" src="https://media.adklick.net/cache.php?tan=a115b2777e9e0f031bef048f21b6e10c&amp;url=http%3A%2F%2Fhst.tradedoubler.com%2Ffile%2F317492%2F11.05%2Fnord%2F320x167_08.jpg" alt="NordVPN advertisement banner">
+            } @else {
+                <div class="project-image project-image--banner project-image--placeholder" role="img" [attr.aria-label]="translate.t().projects.nordVpnConsentNote">
+                    <span>AK-CODING // SPONSORED</span>
+                </div>
+            }
             <article class="project-info-right">
                 <article class="top-layout">
                     <div class="project-headline-container">
-                        <h3>Join</h3>
+                        <h3>NordVPN</h3>
                     </div>
                     <div class="project-skills-headline">
-                        <h5>Angular | TypeScript | HTML | CSS | Firebase</h5>
+                        <h5>VPN SERVICE | SPONSORED</h5>
                     </div>
                 </article>
                 <article class="bottom-layout">
-                    <h5>{{ translate.t().projects.joinDescription }}</h5>
+                    <h5>{{ translate.t().projects.nordVpnDescription }}</h5>
+                    <p class="nordvpn-consent-note">{{ translate.t().projects.nordVpnConsentNote }}</p>
                     <div class="project-button-container">
-                        <a class="git-hub-button" href="https://github.com/AkviS24/join" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <button type="button" class="live-test-button" (click)="openDemo('join')" [disabled]="isLaunchingDemo()">{{ isLaunchingDemo() ? translate.t().projects.demoStarting : translate.t().projects.liveDemo }}</button>
+                        @if (nordVpnAdConsent()) {
+                            <a class="git-hub-button" href="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0" target="_blank" rel="noopener noreferrer">{{ translate.t().projects.nordVpnVisit }}</a>
+                            <button type="button" class="live-test-button" (click)="revokeNordVpnAdConsent()">{{ translate.t().projects.nordVpnRevoke }}</button>
+                        } @else {
+                            <button type="button" class="git-hub-button" disabled>{{ translate.t().projects.nordVpnVisit }}</button>
+                            <button type="button" class="live-test-button" (click)="acceptNordVpnAd()">{{ translate.t().projects.nordVpnAllow }}</button>
+                        }
                     </div>
                 </article>
             </article>
