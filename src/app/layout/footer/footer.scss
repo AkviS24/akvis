@@ -84,10 +84,10 @@
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
-                filter: none;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    filter: hue-rotate(230deg) saturate(1.2);
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
 
@@ -96,10 +96,10 @@
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
-                filter: none;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    filter: hue-rotate(230deg) saturate(1.2);
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
 
@@ -108,10 +108,10 @@
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
-                filter: none;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    filter: hue-rotate(230deg) saturate(1.2);
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
         }
