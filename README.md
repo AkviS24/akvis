@@ -108,13 +108,16 @@ served with the Angular build.
 
 The simulator runs inside an iframe with the `sandbox="allow-scripts"`
 attribute and without `allow-same-origin`. Its own Content Security Policy
-blocks network connections and limits script/style loading to the portfolio
-origin (plus the local Angular development origin). This keeps sketch execution
-away from the portfolio DOM, browser session and backend. The fullscreen
-control applies to the outer simulator shell; it does not grant the iframe
-additional browser permissions. The simulator remains an educational prototype
-with simplified electrical models and a limited Arduino-like interpreter; it
-is not a full Arduino compiler or circuit solver.
+blocks network connections, does not enable `unsafe-eval`, and limits script
+and style loading to the portfolio origin (plus the local Angular development
+origin). Sketches are parsed by a small allow-listed Arduino-like interpreter;
+the entered text is never evaluated as JavaScript and cannot call arbitrary
+browser APIs. Only the implemented language features and simulator APIs are
+available. This keeps sketch execution away from the portfolio DOM, browser
+session and backend. The fullscreen control applies to the outer simulator
+shell; it does not grant the iframe additional browser permissions. The
+simulator remains an educational prototype with simplified electrical models;
+it is not a full Arduino compiler or circuit solver.
 
 ## Authentication and live demos
 
