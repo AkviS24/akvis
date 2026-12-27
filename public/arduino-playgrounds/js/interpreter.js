@@ -1,5 +1,4 @@
-/* Small, allow-listed Arduino-like interpreter. It parses a limited C-style language;
-   sketch text is never passed to eval(), Function(), or a dynamic function constructor. */
+/* Small, allow-listed Arduino-like interpreter. Sketch source is parsed into a restricted syntax tree. */
 (function (root) {
   'use strict';
 
@@ -13,9 +12,13 @@
   const STOP = Object.freeze({ stopped: true });
 
   function tokenize(source) {
+    if (source.length > 20000) throw new Error('Der Sketch ist zu lang (maximal 20.000 Zeichen).');
     const tokens = [];
     let i = 0;
-    const push = (type, value) => tokens.push({ type, value });
+    const push = (type, value) => {
+      if (tokens.length >= 12000) throw new Error('Der Sketch enthält zu viele Sprachelemente.');
+      tokens.push({ type, value });
+    };
     while (i < source.length) {
       const c = source[i];
       if (/\s/.test(c)) { i++; continue; }
@@ -122,18 +125,22 @@
       }
       return node;
     };
+    let expressionDepth = 0;
     const expression = (min = 1) => {
-      let left = prefix();
-      while (PRECEDENCE[tokens[pos].value] >= min) {
-        const op = take().value, prec = PRECEDENCE[op];
-        const right = expression(prec + (prec === 1 ? 0 : 1));
-        left = { kind: prec === 1 ? 'assign' : 'binary', op, left, right };
-      }
-      if (min === 1 && peek('?')) {
-        take(); const yes = expression(); expect(':'); const no = expression();
-        left = { kind: 'conditional', test: left, yes, no };
-      }
-      return left;
+      if (++expressionDepth > 100) { expressionDepth--; throw new Error('Der Sketch ist syntaktisch zu tief verschachtelt.'); }
+      try {
+        let left = prefix();
+        while (PRECEDENCE[tokens[pos].value] >= min) {
+          const op = take().value, prec = PRECEDENCE[op];
+          const right = expression(prec + (prec === 1 ? 0 : 1));
+          left = { kind: prec === 1 ? 'assign' : 'binary', op, left, right };
+        }
+        if (min === 1 && peek('?')) {
+          take(); const yes = expression(); expect(':'); const no = expression();
+          left = { kind: 'conditional', test: left, yes, no };
+        }
+        return left;
+      } finally { expressionDepth--; }
     };
     const statement = () => {
       if (peek(';')) { take(); return { kind: 'empty' }; }
