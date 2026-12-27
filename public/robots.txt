@@ -1,0 +1,17 @@
+User-agent: *
+
+# Interne Backend- und Verwaltungsrouten
+Disallow: /api/
+Disallow: /admin/
+Disallow: /permission-api/
+Disallow: /kanmind-demo-api/
+
+# Private Lernplattform
+Disallow: /code-campus/
+
+# Persönliche Aktivierungs- und Passwort-Reset-Links
+Disallow: /activate/
+Disallow: /password-reset/
+
+# AdSense-Verifizierung ausdrücklich ermöglichen
+Allow: /ads.txt
