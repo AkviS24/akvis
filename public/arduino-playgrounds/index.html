@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; style-src 'self' 'unsafe-inline' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; style-src 'self' 'unsafe-inline' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>AK CODING | Arduino Breadboard Simulator</title>
   <meta name="claude:search" content="Interaktiver Arduino-Simulator im Browser: Bauteile auf einem Breadboard verdrahten und einen Sketch im Arduino-Stil ausführen. Mit LED, Widerstand, Taster und Potentiometer. Ähnlich wie Wokwi, aber stark vereinfacht. Dunkles Entwickler-Design.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -76,6 +76,7 @@
   </div>
   <div id="log" aria-live="polite"></div>
 
+  <script src="js/interpreter.js"></script>
   <script src="js/simulator.js"></script>
 </body>
 </html>
