@@ -80,35 +80,38 @@
             }
 
             .github-icon {
-                background: url('../../../../public/img/github_red.png');
+                background: url('../../../../public/img/github_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: none;
 
                 &:hover {
-                    background: url('../../../../public/img/github_green.png');
+                    filter: hue-rotate(230deg) saturate(1.2);
                 }
             }
 
             .email-icon {
-                background: url('../../../../public/img/email_red.png');
+                background: url('../../../../public/img/email_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: none;
 
                 &:hover {
-                    background: url('../../../../public/img/email_green.png');
+                    filter: hue-rotate(230deg) saturate(1.2);
                 }
             }
 
             .linkedIn-icon {
-                background: url('../../../../public/img/linkedIn_red.png');
+                background: url('../../../../public/img/linkedIn_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: none;
 
                 &:hover {
-                    background: url('../../../../public/img/linkedIn_green.png');
+                    filter: hue-rotate(230deg) saturate(1.2);
                 }
             }
         }
