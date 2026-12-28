@@ -4,22 +4,24 @@
     </article>
     <div class="spacer"></div>
     <section class="projects-container">
-        <article class="projects --first-element">
-            <img class="project-image" src="img/Component 1 4.png" alt="Join Kanban Board">
+        <article class="projects --first-element nordvpn-project">
+            <button type="button" class="nordvpn-banner-trigger" (click)="openNordVpnDialog()"
+                [attr.aria-label]="translate.lang() === 'de' ? 'NordVPN-Werbung öffnen' : 'Open NordVPN advertisement'">
+                <img class="project-image project-image--banner" src="/img/NordVPN.jpg" alt="NordVPN advertisement banner">
+            </button>
             <article class="project-info-right">
                 <article class="top-layout">
                     <div class="project-headline-container">
-                        <h3>Join</h3>
+                        <h3>NordVPN</h3>
                     </div>
                     <div class="project-skills-headline">
-                        <h5>Angular | TypeScript | HTML | CSS | Firebase</h5>
+                        <h5>VPN SERVICE | SPONSORED</h5>
                     </div>
                 </article>
                 <article class="bottom-layout">
-                    <h5>{{ translate.t().projects.joinDescription }}</h5>
+                    <h5>{{ translate.t().projects.nordVpnDescription }}</h5>
                     <div class="project-button-container">
-                        <a class="git-hub-button" href="https://github.com/AkviS24/join" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <button type="button" class="live-test-button" (click)="openDemo('join')" [disabled]="isLaunchingDemo()">{{ isLaunchingDemo() ? translate.t().projects.demoStarting : translate.t().projects.liveDemo }}</button>
+                        <button type="button" class="git-hub-button" (click)="openNordVpnDialog()">{{ translate.t().projects.nordVpnVisit }}</button>
                     </div>
                 </article>
             </article>
@@ -89,6 +91,45 @@
         </article>
     </section>
 </section>
+
+@if (isNordVpnDialogOpen()) {
+    <div class="advertisement-dialog-overlay" role="presentation" (click)="closeNordVpnDialog()" tabindex="-1">
+        <section class="advertisement-dialog" role="dialog" aria-modal="true" aria-labelledby="advertisement-dialog-title"
+            (click)="$event.stopPropagation()">
+            <button type="button" class="advertisement-dialog-close"
+                [attr.aria-label]="translate.lang() === 'de' ? 'Dialog schließen' : 'Close dialog'"
+                (click)="closeNordVpnDialog()">&times;</button>
+            <header class="advertisement-dialog-header">
+                <span>AK-CODING // SPONSORED</span>
+                <h2 id="advertisement-dialog-title">NordVPN</h2>
+            </header>
+            <div #nordVpnFullscreenContent class="advertisement-dialog-content">
+                <p class="advertisement-dialog-hint">
+                    {{ translate.lang() === 'de'
+                        ? 'Falls die Zielseite hier nicht angezeigt wird, öffne sie bitte in einem neuen Tab.'
+                        : 'If the destination does not appear here, please open it in a new tab.' }}
+                </p>
+                <div class="advertisement-dialog-frame-wrap">
+                    <iframe
+                        src="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
+                        title="NordVPN advertising destination via AdKlick"
+                        referrerpolicy="no-referrer"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="advertisement-dialog-actions">
+                    <button type="button" class="advertisement-dialog-action" (click)="toggleNordVpnFullscreen()">
+                        {{ translate.lang() === 'de' ? 'Vollbild' : 'Fullscreen' }}
+                    </button>
+                    <a class="advertisement-dialog-action advertisement-dialog-action--secondary"
+                        href="https://partners.adklick.net/tracking.php?id=2640&amp;action=link&amp;user=102980&amp;site=0&amp;subid=0"
+                        target="_blank" rel="noopener noreferrer">
+                        {{ translate.lang() === 'de' ? 'In neuem Tab öffnen' : 'Open in new tab' }}
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+}
 
 @if (showDemoAccessDialog()) {
     <div class="kanmind-access-overlay" (click)="closeDemoAccessDialog()">

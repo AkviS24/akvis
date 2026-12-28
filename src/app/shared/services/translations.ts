@@ -2,8 +2,17 @@ export type Lang = 'de' | 'en';
 
 export const TRANSLATIONS = {
     en: {
+        roboticsLab: {
+            title: 'When software meets the real world.',
+            intro: 'Arduino, sensors and small machines: I want to explore what happens when code moves beyond the screen.',
+            simulatorLabel: 'INTERACTIVE CIRCUIT',
+            simulatorStatus: 'LIVE PREVIEW // SANDBOXED',
+            fullscreen: 'FULLSCREEN',
+            exitFullscreen: 'EXIT FULLSCREEN',
+            safetyNote: 'Educational prototype with simplified electrical models. Sketches run in an isolated frame and cannot access the portfolio session or its backend.',
+        },
         nav: {
-            whyMe: 'Why Me?',
+            roboticsLab: 'Robotics Lab',
             skills: 'Skills',
             projects: 'Projects',
             contact: 'Contact',
@@ -32,6 +41,8 @@ export const TRANSLATIONS = {
         projects: {
             headline: 'My Projects',
             joinDescription: 'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
+            nordVpnDescription: 'NordVPN is a VPN service that creates an encrypted connection between your device and a VPN server. Websites generally see the VPN server address instead of your own public IP address.',
+            nordVpnVisit: 'Visit NordVPN',
             kanmindDescription: 'A Kanban-based task and project management app with user authentication, boards, task assignments, reviewers and comments.',
             liveDemo: 'Live Demo',
             demoStarting: 'Starting…',
@@ -116,8 +127,17 @@ export const TRANSLATIONS = {
         },
     },
     de: {
+        roboticsLab: {
+            title: 'Wenn Software auf die echte Welt trifft.',
+            intro: 'Arduino, Sensoren und kleine Maschinen: Ich möchte herausfinden, was entsteht, wenn Code nicht nur auf dem Bildschirm bleibt.',
+            simulatorLabel: 'INTERAKTIVE SCHALTUNG',
+            simulatorStatus: 'LIVE-VORSCHAU // ISOLIERT',
+            fullscreen: 'VOLLBILD',
+            exitFullscreen: 'VOLLBILD VERLASSEN',
+            safetyNote: 'Lernprototyp mit vereinfachten elektrischen Modellen. Sketches laufen in einem isolierten Frame und erhalten keinen Zugriff auf die Portfolio-Sitzung oder das Backend.',
+        },
         nav: {
-            whyMe: 'Warum ich?',
+            roboticsLab: 'Robotics Lab',
             skills: 'Skills',
             projects: 'Projekte',
             contact: 'Kontakt',
@@ -146,6 +166,8 @@ export const TRANSLATIONS = {
         projects: {
             headline: 'Meine Projekte',
             joinDescription: 'Task-Manager nach dem Kanban-System. Erstelle und organisiere Aufgaben per Drag-and-drop, weise Nutzer und Kategorien zu.',
+            nordVpnDescription: 'NordVPN ist ein VPN-Dienst, der eine verschlüsselte Verbindung zwischen deinem Gerät und einem VPN-Server herstellt. Websites sehen dadurch in der Regel die IP-Adresse des VPN-Servers statt deiner öffentlichen IP-Adresse.',
+            nordVpnVisit: 'NordVPN besuchen',
             kanmindDescription: 'Eine Kanban-basierte Anwendung zur Aufgaben- und Projektverwaltung mit Benutzeranmeldung, Boards, Aufgabenverteilung, Reviewern und Kommentaren.',
             liveDemo: 'Live-Demo',
             demoStarting: 'Wird gestartet …',

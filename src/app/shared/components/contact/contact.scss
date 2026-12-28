@@ -74,6 +74,7 @@
                 &:hover {
                     .email-icon {
                         background-image: url('../../../../../public/img/icon_email_green.png');
+                        filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
                     }
                 }
             }
@@ -105,6 +106,7 @@
                 &:hover {
                     .phone-icon {
                         background-image: url('../../../../../public/img/phone_green.png');
+                        filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
                     }
                 }
             }

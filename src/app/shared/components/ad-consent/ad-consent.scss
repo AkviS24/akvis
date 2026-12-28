@@ -1,0 +1,99 @@
+.ad-consent {
+    width: min(100%, 760px);
+    margin: clamp(32px, 5vw, 56px) auto;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid rgba(126, 255, 91, 0.42);
+    border-left: 3px solid var(--mint-color);
+    border-radius: 4px;
+    background: rgba(2, 8, 5, 0.78);
+    color: var(--mint-color);
+    box-shadow: 0 0 22px rgba(126, 255, 91, 0.06);
+
+    &__eyebrow {
+        margin-bottom: 14px;
+        color: var(--orange-color);
+        font-family: 'Roboto Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+
+    &__message {
+        h2 {
+            margin-bottom: 10px;
+            color: var(--orange-color);
+            font-size: clamp(18px, 2.4vw, 22px);
+            font-weight: 600;
+        }
+
+        p {
+            max-width: 680px;
+            font-size: 14px;
+            line-height: 1.65;
+
+            & + p {
+                margin-top: 8px;
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    &__button {
+        min-height: 38px;
+        padding: 8px 16px;
+        border: 1px solid var(--mint-color);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--mint-color);
+        font-size: 13px;
+        cursor: pointer;
+        transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+        &:hover {
+            border-color: var(--orange-color);
+            color: var(--orange-color);
+        }
+
+        &--primary {
+            background: rgba(126, 255, 91, 0.1);
+        }
+    }
+
+    &__ad {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60px;
+        margin: 14px 0 8px;
+        overflow: hidden;
+    }
+
+    &__text-button {
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        color: var(--mint-color);
+        font-size: 12px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--orange-color);
+        }
+    }
+}
+
+@media (max-width: 520px) {
+    .ad-consent {
+        &__actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+}

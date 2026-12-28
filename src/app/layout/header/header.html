@@ -1,33 +1,38 @@
 <header class="header-style">
-    <nav class="nav-bar" aria-label="Main navigation">
-        <p>&lt;AK&gt;</p>
-        <div class="nav-links" id="primary-navigation" [class.open]="menuOpen">
-            <a class="nav-link" [routerLink]="['/']" fragment="whyMe-component-anchor" (click)="scrollToElement('whyMe-component-anchor', $event)">{{ translate.t().nav.whyMe }}</a>
-            <a class="nav-link" [routerLink]="['/']" fragment="skills-component-anchor" (click)="scrollToElement('skills-component-anchor', $event)">{{ translate.t().nav.skills }}</a>
-            <a class="nav-link" [routerLink]="['/']" fragment="projects-component-anchor" (click)="scrollToElement('projects-component-anchor', $event)">{{ translate.t().nav.projects }}</a>
-            <a class="nav-link" [routerLink]="['/']" fragment="contact-component-anchor" (click)="scrollToElement('contact-component-anchor', $event)">{{ translate.t().nav.contact }}</a>
-            @if (auth.isAuthenticated()) {
-                <a class="nav-link" href="#" (click)="logout($event)">{{ translate.t().nav.logout }}</a>
-            } @else {
-                <a class="nav-link" href="#" (click)="openLogin($event)">{{ translate.t().nav.login }}</a>
-            }
-            <div class="lang-buttons mobile-lang">
+    <div class="brand-banner" aria-label="AK CODING">
+        <img class="brand-banner-image" src="https://raw.githubusercontent.com/AkviS24/AkviS24/main/assets/itchio-banner-v3.png" alt="AK CODING – Games, Tools, Milsim and Robotics">
+        <div class="brand-banner-overlay">
+            <span>FULLSTACK DEVELOPMENT · CREATIVE CODING · ROBOTICS</span>
+        </div>
+    </div>
+    <div class="nav-row">
+        <nav class="nav-bar" aria-label="Main navigation">
+            <div class="nav-links" id="primary-navigation" [class.open]="menuOpen">
+                <a class="nav-link" [routerLink]="['/']" fragment="robotics-lab-component-anchor" (click)="scrollToElement('robotics-lab-component-anchor', $event)">{{ translate.t().nav.roboticsLab }}</a>
+                <a class="nav-link" [routerLink]="['/']" fragment="skills-component-anchor" (click)="scrollToElement('skills-component-anchor', $event)">{{ translate.t().nav.skills }}</a>
+                <a class="nav-link" [routerLink]="['/']" fragment="projects-component-anchor" (click)="scrollToElement('projects-component-anchor', $event)">{{ translate.t().nav.projects }}</a>
+                <a class="nav-link" [routerLink]="['/']" fragment="contact-component-anchor" (click)="scrollToElement('contact-component-anchor', $event)">{{ translate.t().nav.contact }}</a>
+                @if (auth.isAuthenticated()) {
+                    <a class="nav-link" href="#" (click)="logout($event)">{{ translate.t().nav.logout }}</a>
+                } @else {
+                    <a class="nav-link" href="#" (click)="openLogin($event)">{{ translate.t().nav.login }}</a>
+                }
+                <div class="lang-buttons mobile-lang">
+                    <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'" (click)="setLang('de')" aria-label="Auf Deutsch wechseln"><h6>DE</h6></button>
+                    |
+                    <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="setLang('en')" aria-label="Switch to English"><h6>EN</h6></button>
+                </div>
+            </div>
+        </nav>
+        <div class="header-right">
+            <div class="lang-buttons">
                 <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'" (click)="setLang('de')" aria-label="Auf Deutsch wechseln"><h6>DE</h6></button>
                 |
                 <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="setLang('en')" aria-label="Switch to English"><h6>EN</h6></button>
             </div>
+            <button type="button" class="burger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen" aria-controls="primary-navigation">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </nav>
-    <div class="header-right">
-        <div class="lang-buttons">
-            <button type="button" class="lang-button" [class.active]="translate.lang() === 'de'" (click)="setLang('de')" aria-label="Auf Deutsch wechseln"><h6>DE</h6></button>
-            |
-            <button type="button" class="lang-button" [class.active]="translate.lang() === 'en'" (click)="setLang('en')" aria-label="Switch to English"><h6>EN</h6></button>
-        </div>
-        <button type="button" class="burger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen" aria-controls="primary-navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
     </div>
 </header>

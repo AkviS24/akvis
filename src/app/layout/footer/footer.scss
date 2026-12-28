@@ -80,35 +80,38 @@
             }
 
             .github-icon {
-                background: url('../../../../public/img/github_red.png');
+                background: url('../../../../public/img/github_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    background: url('../../../../public/img/github_green.png');
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
 
             .email-icon {
-                background: url('../../../../public/img/email_red.png');
+                background: url('../../../../public/img/email_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    background: url('../../../../public/img/email_green.png');
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
 
             .linkedIn-icon {
-                background: url('../../../../public/img/linkedIn_red.png');
+                background: url('../../../../public/img/linkedIn_green.png');
                 background-position: center;
                 background-size: contain;
                 background-repeat: no-repeat;
+                filter: brightness(0) saturate(100%) invert(83%) sepia(97%) saturate(7486%) hue-rotate(67deg) brightness(105%) contrast(107%);
 
                 &:hover {
-                    background: url('../../../../public/img/linkedIn_green.png');
+                    filter: brightness(0) saturate(100%) invert(69%) sepia(78%) saturate(1100%) hue-rotate(342deg) brightness(101%) contrast(101%);
                 }
             }
         }
@@ -159,45 +162,51 @@
 }
 
 .footer-links-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 16px auto 0;
-        width: 261px;
-        height: 30px;
-        text-align: center;
-        padding-right: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 16px auto 0;
+    width: min(100%, 430px);
+    height: 30px;
+    text-align: center;
+    padding-right: 0;
 
-        a {
-            color: var(--orange-color);
-            cursor: pointer;
-            text-decoration: none;
+    a,
+    button {
+        min-height: 30px;
+        border: 0;
+        background: transparent;
+        color: var(--orange-color);
+        cursor: pointer;
+        text-decoration: none;
+        font: inherit;
+        font-size: 14px;
 
-            &:hover {
-                color: var(--mint-color);
-            }
-        }
-
-        .footer-link-1 {
-            width: 121px;
-            height: 30px;
-            padding: 5px 10px 5px 10px;
-            font-weight: 400;
-            font-style: normal;
-            font-size: 14px;
-            line-height: 120%;
-            letter-spacing: 0%;
-        }
-
-        .footer-link-2 {
-            width: 124px;
-            height: 30px;
-            padding-top: 5px;
-            font-weight: 400;
-            font-style: normal;
-            font-size: 14px;
-            line-height: 120%;
-            letter-spacing: 0%;
-            text-align: center;
+        &:hover {
+            color: var(--mint-color);
         }
     }
+
+    .footer-link-1 {
+        width: 121px;
+        padding: 5px 10px;
+        font-weight: 400;
+        line-height: 120%;
+    }
+
+    .footer-link-2 {
+        width: 124px;
+        padding: 5px 10px;
+        font-weight: 400;
+        line-height: 120%;
+    }
+
+    .footer-link-3 {
+        width: 165px;
+        padding: 5px 8px;
+        font-weight: 400;
+        line-height: 120%;
+        white-space: nowrap;
+    }
+}

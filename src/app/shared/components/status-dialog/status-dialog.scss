@@ -12,19 +12,23 @@
     gap: 24px;
     padding: 48px 32px;
     box-sizing: border-box;
-    border-radius: 0 18px 18px 0;
-    color: #ffffff;
+    border: 1px solid rgba(183, 255, 176, 0.28);
+    border-radius: 0 16px 16px 0;
+    background-color: #0a160e;
+    color: var(--text-color);
     text-align: center;
     box-shadow: 10px 0 40px rgba(0, 0, 0, 0.3);
     transform: translateY(-50%);
     animation: status-slide-in 0.35s ease-out forwards;
 
     &.success {
-        background-color: #16834D;
+        border-color: rgba(64, 255, 53, 0.62);
+        background: linear-gradient(135deg, rgba(17, 66, 34, 0.98), rgba(7, 25, 13, 0.98));
     }
 
     &.error {
-        background-color: #B83232;
+        border-color: rgba(255, 112, 112, 0.68);
+        background: linear-gradient(135deg, rgba(86, 28, 28, 0.98), rgba(29, 10, 10, 0.98));
     }
 
     &.closing {
@@ -38,11 +42,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border: 2px solid rgba(255, 255, 255, 0.85);
+    border: 2px solid rgba(183, 255, 176, 0.82);
     border-radius: 50%;
     font-size: 42px;
     font-weight: 700;
     flex-shrink: 0;
+}
+
+.status-dialog.success .status-icon {
+    border-color: var(--orange-color);
+    color: var(--mint-color);
+}
+
+.status-dialog.error .status-icon {
+    border-color: #ff9b9b;
+    color: #ffb0b0;
 }
 
 .status-message {
@@ -60,7 +74,7 @@
     padding: 4px 10px;
     border: none;
     background: transparent;
-    color: #ffffff;
+    color: var(--mint-color);
     font-family: inherit;
     font-size: 32px;
     line-height: 1;
@@ -178,7 +192,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #ffffff;
+    color: var(--text-color);
     font-size: 13px;
     font-weight: 700;
 
@@ -186,13 +200,13 @@
         padding: 2px;
         border: 0;
         background: transparent;
-        color: rgba(255, 255, 255, 0.72);
+        color: var(--muted-color);
         font: inherit;
         cursor: pointer;
 
         &.active,
         &:hover {
-            color: #ffffff;
+            color: var(--orange-color);
             text-decoration: underline;
         }
     }

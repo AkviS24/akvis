@@ -1,0 +1,72 @@
+@if (consent.isDialogOpen()) {
+    <div class="cookie-consent-overlay" role="presentation" (click)="consent.closeSettings()">
+        <section class="cookie-consent-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-consent-title"
+            (click)="$event.stopPropagation()">
+            @if (consent.savedConsent()) {
+                <button type="button" class="cookie-consent-close"
+                    [attr.aria-label]="translate.lang() === 'de' ? 'Einstellungen schließen' : 'Close settings'"
+                    (click)="consent.closeSettings()">&times;</button>
+            }
+
+            <div class="cookie-consent-eyebrow">AK-CODING // PRIVACY SETTINGS</div>
+            <h2 id="cookie-consent-title">
+                {{ translate.lang() === 'de' ? 'Deine Datenschutzeinstellungen' : 'Your privacy settings' }}
+            </h2>
+            <p class="cookie-consent-intro">
+                {{ translate.lang() === 'de'
+                    ? 'Du entscheidest, welche Dienste auf dieser Website verwendet werden. Deine Auswahl wird lokal in diesem Browser gespeichert.'
+                    : 'You decide which services are used on this website. Your choice is stored locally in this browser.' }}
+            </p>
+
+            <section class="cookie-consent-category" aria-labelledby="cookie-consent-necessary">
+                <div class="cookie-consent-category-heading">
+                    <h3 id="cookie-consent-necessary">
+                        {{ translate.lang() === 'de' ? 'Notwendige Cookies und Dienste' : 'Necessary cookies and services' }}
+                    </h3>
+                    <span>{{ translate.lang() === 'de' ? 'Immer aktiv' : 'Always active' }}</span>
+                </div>
+                <p>
+                    {{ translate.lang() === 'de'
+                        ? 'In dieser vorläufigen Version sind die folgenden beiden Werbeeinbindungen dieser Kategorie zugeordnet:'
+                        : 'In this temporary version, the following two advertising integrations are assigned to this category:' }}
+                </p>
+                <ul>
+                    <li>
+                        <strong>AdKlick-Banner</strong> –
+                        {{ translate.lang() === 'de' ? 'extern geladene Bannergrafik unter dem Portrait.' : 'externally hosted banner image below the portrait.' }}
+                    </li>
+                    <li>
+                        <strong>NordVPN-Anzeige</strong> –
+                        {{ translate.lang() === 'de' ? 'Werbeanzeige mit AdKlick-Partnerlink.' : 'advertisement with an AdKlick partner link.' }}
+                    </li>
+                </ul>
+                <p class="cookie-consent-note">
+                    {{ translate.lang() === 'de'
+                        ? 'Beide Einbindungen bleiben daher auch aktiv, wenn du „Nur notwendige Cookies“ auswählst. Die Zuordnung ist vorläufig und kann später geändert werden.'
+                        : 'Both integrations therefore remain active when you choose “Necessary cookies only”. This classification is temporary and can be changed later.' }}
+                </p>
+            </section>
+
+            <p class="cookie-consent-optional">
+                {{ translate.lang() === 'de'
+                    ? 'Weitere optionale Dienste sind derzeit nicht eingebunden.'
+                    : 'No additional optional services are currently integrated.' }}
+            </p>
+
+            <div class="cookie-consent-actions">
+                <button type="button" class="cookie-consent-button cookie-consent-button--secondary"
+                    (click)="consent.acceptNecessary()">
+                    {{ translate.lang() === 'de' ? 'Nur notwendige Cookies' : 'Necessary cookies only' }}
+                </button>
+                <button type="button" class="cookie-consent-button cookie-consent-button--primary"
+                    (click)="consent.acceptAll()">
+                    {{ translate.lang() === 'de' ? 'Alle akzeptieren' : 'Accept all' }}
+                </button>
+            </div>
+
+            <a class="cookie-consent-privacy-link" routerLink="/privacy-policy">
+                {{ translate.lang() === 'de' ? 'Weitere Informationen in der Datenschutzerklärung' : 'More information in the privacy policy' }}
+            </a>
+        </section>
+    </div>
+}

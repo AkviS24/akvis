@@ -5,26 +5,21 @@
             <p class="slogan">frontend developer</p>
         </div>
     </article>
-
     <article class="footer-copyright-container">
         <p>© Asbjörn Kurrek 2026</p>
     </article>
-
     <article class="footer-socialMedia-container">
         <div class="social-icon-container">
-            <a href="https://github.com/AkviS24" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                <div class="social-icon github-icon" aria-hidden="true"></div>
-            </a>
-            <a href="mailto:contact@ak-coding.de" aria-label="Send email">
-                <div class="social-icon email-icon" aria-hidden="true"></div>
-            </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <div class="social-icon linkedIn-icon" aria-hidden="true"></div>
-            </a>
+            <a href="https://github.com/AkviS24" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><div class="social-icon github-icon" aria-hidden="true"></div></a>
+            <a href="mailto:contact@ak-coding.de" aria-label="Send email"><div class="social-icon email-icon" aria-hidden="true"></div></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><div class="social-icon linkedIn-icon" aria-hidden="true"></div></a>
         </div>
     </article>
 </section>
 <section class="footer-links-container">
     <a class="footer-link-1" [routerLink]="['/legal-notice']">{{ translate.t().footer.legalNotice }}</a>
     <a class="footer-link-2" [routerLink]="['/privacy-policy']">{{ translate.t().footer.privacyPolicy }}</a>
+    <button type="button" class="footer-link-3" (click)="openCookieSettings()">
+        {{ translate.lang() === 'de' ? 'Cookie-Einstellungen' : 'Cookie settings' }}
+    </button>
 </section>

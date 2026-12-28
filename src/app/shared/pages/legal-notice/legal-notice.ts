@@ -1,4 +1,5 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { TranslationService } from '../../services/translation';
 
 @Component({
@@ -8,6 +9,15 @@ import { TranslationService } from '../../services/translation';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './legal-notice.scss',
 })
-export class LegalNotice {
+export class LegalNotice implements OnInit, OnDestroy {
   translate = inject(TranslationService);
+  private meta = inject(Meta);
+
+  ngOnInit(): void {
+    this.meta.updateTag({ name: 'robots', content: 'noindex,follow' });
+  }
+
+  ngOnDestroy(): void {
+    this.meta.removeTag('name=robots');
+  }
 }

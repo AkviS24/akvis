@@ -4,7 +4,7 @@ An Angular portfolio website presenting my profile, skills, projects, references
 
 ## Technology
 
-- Angular 21
+- Angular 22
 - TypeScript
 - SCSS
 - RxJS
@@ -76,17 +76,48 @@ src/
   app/
     layout/                 Header and footer
     shared/
-      components/           Hero, profile, skills, projects, contact and dialogs
+      components/           Hero, Arduino Robotics Lab, skills, projects, contact and dialogs
       pages/                Main page, legal notice, privacy policy and password reset
       services/             Authentication, demo launch, dialogs and translations
   index.html                Browser title and favicon reference
+  public/
+    arduino-playgrounds/     Static simulator page, styles and simulation logic
   styles.scss              Global styles
 public/
   favicon.svg               Custom portfolio favicon
-  img/                      Portfolio images and icons
+  img/                      Portfolio images, icons and branded background
 docs/
   demo-launch-integration.md
 ```
+
+## Visual design
+
+The site-wide background uses the dark green grid artwork from
+`AkviS24/AkviS24/assets/Dokumentenvorlage mit eigenem Farbdesign.png`,
+stored locally as `public/img/portfolio-background.png`. A subtle dark
+overlay preserves contrast and keeps text readable. The header banner is
+integrated into the navigation area; the separate `<AK>` wordmark has been
+removed because the banner already contains the AK CODING name.
+
+## Arduino Robotics Lab
+
+The homepage embeds the Arduino Breadboard Simulator from the separate
+[SimulierterArduinoSchaltungstester](https://github.com/AkviS24/SimulierterArduinoSchaltungstester)
+project. Its static page is copied into `public/arduino-playgrounds/` so it is
+served with the Angular build.
+
+The simulator runs inside an iframe with the `sandbox="allow-scripts"`
+attribute and without `allow-same-origin`. Its own Content Security Policy
+blocks network connections, does not enable `unsafe-eval`, and limits script
+and style loading to the portfolio origin (plus the local Angular development
+origin). Sketches are parsed by a small allow-listed Arduino-like interpreter;
+the entered text is never evaluated as JavaScript and cannot call arbitrary
+browser APIs. Only the implemented language features and simulator APIs are
+available. This keeps sketch execution away from the portfolio DOM, browser
+session and backend. The fullscreen control applies to the outer simulator
+shell; it does not grant the iframe additional browser permissions. The
+simulator remains an educational prototype with simplified electrical models;
+it is not a full Arduino compiler or circuit solver.
 
 ## Authentication and live demos
 

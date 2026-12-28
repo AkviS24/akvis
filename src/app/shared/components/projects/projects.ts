@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { DemoLaunchService, PortfolioAuthenticationRequired } from '../../services/demo-launch';
 import type { DemoProject } from '../../services/demo-launch';
@@ -19,10 +19,43 @@ export class Projects {
   private demoLaunch = inject(DemoLaunchService);
   private authDialog = inject(AuthDialogService);
 
+  readonly isNordVpnDialogOpen = signal(false);
+
+  @ViewChild('nordVpnFullscreenContent')
+  private nordVpnFullscreenContent?: ElementRef<HTMLElement>;
+
   isLaunchingDemo = signal(false);
   showDemoAccessDialog = signal(false);
   private pendingDemo?: DemoProject;
   private demoCancelled = false;
+
+  openNordVpnDialog(): void {
+    this.isNordVpnDialogOpen.set(true);
+  }
+
+  closeNordVpnDialog(): void {
+    this.isNordVpnDialogOpen.set(false);
+  }
+
+  async toggleNordVpnFullscreen(): Promise<void> {
+    const element = this.nordVpnFullscreenContent?.nativeElement;
+    if (!element) return;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await element.requestFullscreen();
+      }
+    } catch {
+      // Fullscreen may be unavailable or blocked by the browser.
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isNordVpnDialogOpen()) this.closeNordVpnDialog();
+  }
 
   /** Start the selected demo without opening a popup before it is ready. */
   openDemo(project: DemoProject): void {

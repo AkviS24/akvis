@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; style-src 'self' 'unsafe-inline' https://ak-coding.de https://www.ak-coding.de http://localhost:4200 http://127.0.0.1:4200; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AK CODING | Arduino Breadboard Simulator</title>
+  <meta name="claude:search" content="Interaktiver Arduino-Simulator im Browser: Bauteile auf einem Breadboard verdrahten und einen Sketch im Arduino-Stil ausführen. Mit LED, Widerstand, Taster und Potentiometer. Ähnlich wie Wokwi, aber stark vereinfacht. Dunkles Entwickler-Design.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <svg class="header-signal" viewBox="0 0 200 100" fill="none" stroke="#22ff3c" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M124 36A20 20 0 0 1 124 64"/>
+      <path d="M135 25A35 35 0 0 1 135 75" opacity=".8"/>
+      <path d="M145 15A50 50 0 0 1 145 85" opacity=".6"/>
+      <path d="M156 4A65 65 0 0 1 156 96" opacity=".4"/>
+      <path d="M110 40V60" stroke="#fff" stroke-width="5"/>
+    </svg>
+    <h1>AK CODING</h1>
+    <div class="tag">&gt; robotics · breadboard simulator · signal ready</div>
+  </header>
+
+  <div class="row" id="tools">
+    <button data-t="wire" class="on">Draht</button>
+    <button data-t="led">LED</button>
+    <button data-t="res">Widerstand</button>
+    <select id="rv"><option>100</option><option selected>220</option><option>1000</option><option>10000</option><option>47000</option><option>100000</option></select>
+    <select id="cv"><option>1</option><option selected>4.7</option><option>10</option><option>100</option></select>
+    <small>µF</small>
+    <button data-t="btn">Taster</button>
+    <button data-t="pot">Poti</button>
+    <button data-t="npn">NPN</button>
+    <button data-t="mot">Motor</button>
+    <button data-t="dio">Diode</button>
+    <button data-t="seg">7-Seg</button>
+    <button data-t="cap">Kondensator</button>
+    <button data-t="us">Ultraschall</button>
+    <button data-t="tmp">Temp</button>
+    <button data-t="ic">NE555</button>
+    <button data-t="use">Bedienen</button>
+    <button data-t="del">Löschen</button>
+  </div>
+
+  <div class="row" id="wc"><small>Drahtfarbe:</small></div>
+  <svg id="bb" viewBox="0 0 520 470" role="img" aria-label="Virtuelles Breadboard"></svg>
+  <small><span class="pin-digital">● digital</span> <span class="pin-pwm">● ~PWM</span> <span class="pin-analog">● analog A0–A5</span> <span class="pin-power">● Strom</span> · D0/D1 = Serial (USB)</small>
+
+  <div class="row">
+    <small>Poti:</small>
+    <input type="range" id="pot" min="0" max="100" value="50">
+    <button id="demo">LED-Beispiel</button>
+    <button id="demo2">Motor-Beispiel</button>
+    <button id="demo3">7-Seg-Beispiel</button>
+    <button id="demo4">Ultraschall-Beispiel</button>
+    <button id="demo5">Temperatur-Beispiel</button>
+    <button id="demo6">555-Beispiel</button>
+    <button id="clr">Leeren</button>
+  </div>
+
+  <div class="row">
+    <small>Abstand:</small>
+    <input type="range" id="dist" min="2" max="400" value="50">
+    <small id="dv">50 cm</small>
+    <small>Temperatur:</small>
+    <input type="range" id="tmp" min="-20" max="80" value="22">
+    <small id="tv">22 °C</small>
+  </div>
+
+  <small>LED: erster Klick Anode (+), zweiter Kathode. Poti: links, Mitte, rechts. Taster halten im Modus „Bedienen“.</small>
+  <div id="warn" role="status" aria-live="polite"></div>
+  <textarea id="code" spellcheck="false" aria-label="Arduino-Sketch"></textarea>
+  <div class="row">
+    <button class="go" id="run">▶ Start</button>
+    <button id="stop">■ Stop</button>
+  </div>
+  <div id="log" aria-live="polite"></div>
+
+  <script src="js/interpreter.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>

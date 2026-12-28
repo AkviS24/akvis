@@ -1,9 +1,9 @@
 @use './styles/base.scss';
-/* Locally hosted Roboto Mono font files */
+
+/* Roboto Mono is reserved for terminal labels and technical metadata. */
 @import '@fontsource/roboto-mono/400.css';
 @import '@fontsource/roboto-mono/500.css';
 @import '@fontsource/roboto-mono/700.css';
-
 
 * {
     margin: 0;
@@ -11,19 +11,226 @@
     box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-    background: linear-gradient(174.25deg, #0B042D 24.9%, #1F0B80 39.2%, #0B042F 72.02%, #241085 106.54%);
-    scroll-behavior: smooth;
-    font-family: 'Roboto Mono', monospace;
+    min-height: 100vh;
+    background-color: #020805;
+    background-image:
+        linear-gradient(rgba(2, 8, 4, .22), rgba(2, 8, 4, .22)),
+        url('/img/portfolio-background.png');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #edf4ed;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
 }
 
 button,
 input,
-textarea {
-    font-family: inherit;
+textarea { font: inherit; }
+
+@media (max-width: 700px) {
+    body { background-attachment: scroll; }
 }
 
 
+/* Shared responsive dialog presentation for external advertising partners. */
+.advertisement-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2, 8, 4, .88);
+    animation: advertisement-overlay-in .25s ease forwards;
+}
 
+.advertisement-dialog {
+    position: relative;
+    width: min(900px, 100%);
+    min-height: 500px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: clamp(32px, 6vw, 64px);
+    border: 1px solid rgba(183, 255, 176, .42);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #0d1d12 0%, #07110b 100%);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, .62), 0 0 28px rgba(64, 255, 53, .07);
+    color: var(--text-color);
+    animation: advertisement-dialog-in .3s ease forwards;
+}
 
+.advertisement-dialog-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #f05a5a;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .25);
+    color: #ff6666;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background: #ff6666;
+        color: #07110b;
+    }
+}
+
+.advertisement-dialog-header {
+    margin-bottom: 20px;
+    padding-right: 42px;
+
+    > span {
+        color: var(--mint-color);
+        font-family: 'Roboto Mono', monospace;
+        font-size: 11px;
+        letter-spacing: .12em;
+    }
+
+    h2 {
+        margin: 10px 0 0;
+        color: var(--orange-color);
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 500;
+    }
+}
+
+.advertisement-dialog-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    &:fullscreen {
+        box-sizing: border-box;
+        width: 100vw;
+        height: 100vh;
+        padding: 28px;
+        justify-content: center;
+        background: #07110b;
+    }
+
+    &:fullscreen .advertisement-dialog-frame-wrap {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+    }
+}
+
+.advertisement-dialog-hint {
+    margin: 0;
+    color: rgba(183, 255, 176, .82);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.advertisement-dialog-frame-wrap {
+    width: 100%;
+    height: min(42vh, 340px);
+    min-height: 240px;
+    overflow: hidden;
+    border: 1px solid rgba(183, 255, 176, .25);
+    border-radius: 6px;
+    background: #000;
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #000;
+    }
+}
+
+.advertisement-dialog-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.advertisement-dialog-action {
+    display: inline-flex;
+    min-width: 190px;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid var(--mint-color);
+    background: var(--mint-color);
+    color: #061008;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+
+    &:hover {
+        background: transparent;
+        color: var(--orange-color);
+    }
+
+    &--secondary {
+        background: transparent;
+        color: var(--mint-color);
+        font-weight: 400;
+    }
+}
+
+@keyframes advertisement-overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes advertisement-dialog-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .advertisement-dialog-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .advertisement-dialog {
+        width: 100%;
+        min-height: 100%;
+        max-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        padding: 76px 18px 28px;
+    }
+
+    .advertisement-dialog-frame-wrap {
+        height: 48vh;
+        min-height: 220px;
+    }
+
+    .advertisement-dialog-content:fullscreen {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .advertisement-dialog-overlay,
+    .advertisement-dialog {
+        animation: none;
+    }
+}
