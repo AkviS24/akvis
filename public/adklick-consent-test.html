@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AdKlick – isolierter Einwilligungstest</title>
+  <title>AdKlick – direkter Einwilligungstest</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; }
     body { max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; background: #101713; color: #e8f0ea; }
@@ -14,14 +14,14 @@
     button { padding: .7rem 1rem; border: 1px solid #789080; border-radius: .35rem; background: #1d3024; color: white; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     #status { font-weight: 600; }
-    #ad-slot { min-height: 80px; display: flex; align-items: flex-start; }
-    iframe { display: block; width: 234px; height: 60px; border: 0; background: transparent; }
+    #ad-slot { min-width: 234px; min-height: 60px; display: flex; align-items: flex-start; }
+    #ad-slot:empty { background: #26332b; outline: 1px dashed #789080; }
     code { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-  <h1>AdKlick – isolierter Einwilligungstest</h1>
-  <p class="notice"><strong>Testseite, keine Portfolio-Produktivseite.</strong> Das AdKlick-Script wird erst nach Klick auf „Einwilligung erteilen“ in einem separaten iframe geladen. Beim Widerruf wird dieses iframe vollständig entfernt.</p>
+  <h1>AdKlick – direkter Einwilligungstest</h1>
+  <p class="notice"><strong>Ausschließlich lokale Testseite, keine Portfolio-Produktivseite.</strong> Nach der Einwilligung wird das offizielle AdKlick-Script direkt in diese Seite eingefügt. Es gibt bewusst kein iframe und kein sandbox-Attribut. Das Drittanbieter-Script läuft damit im Kontext dieser Testseite und kann auf deren DOM zugreifen. Nicht für andere Seiten verwenden.</p>
 
   <p id="status" role="status" aria-live="polite">Status: Noch keine Einwilligung – es wurde kein AdKlick-Script angefordert.</p>
 
@@ -31,54 +31,48 @@
   </div>
 
   <h2>Werbefläche (234 × 60)</h2>
-  <div id="ad-slot" aria-label="Isolierte AdKlick-Testfläche"></div>
+  <div id="ad-slot" aria-label="Direkte AdKlick-Testfläche"></div>
 
-  <p>Prüfung: Vor der Einwilligung darf im Netzwerk-Tab kein Aufruf an <code>partners.adklick.net</code> erscheinen. Nach der Einwilligung sollte das Script geladen werden. Beim Widerruf muss die Testfläche verschwinden. Bereits gesendete Netzwerkanfragen lassen sich technisch nicht rückwirkend zurücknehmen.</p>
+  <p>Prüfung: Vor der Einwilligung darf im Netzwerk-Tab kein Aufruf an <code>partners.adklick.net</code> erscheinen. Nach der Einwilligung muss mindestens eine Anfrage an <code>adclick.php</code> sichtbar werden. Ein erfolgreicher HTTP-Status allein beweist noch nicht, dass ein Banner ausgeliefert wurde. Beim Widerruf werden die Testfläche und das Script-Element entfernt; bereits gestartete Netzwerkanfragen oder bereits ausgeführte Drittanbieteraktionen lassen sich nicht rückgängig machen.</p>
 
   <script>
     const status = document.getElementById('status');
     const slot = document.getElementById('ad-slot');
     const accept = document.getElementById('accept');
     const revoke = document.getElementById('revoke');
-
-    function handleAdKlickMessage(event) {
-      if (!frame || event.source !== frame.contentWindow) return;
-      if (event.data?.type === 'adklick-script-loaded') {
-        status.textContent = 'Status: AdKlick-Script wurde geladen. Bitte prüfen, ob der Banner sichtbar ist und welche Netzwerkanfragen erfolgt sind.';
-      } else if (event.data?.type === 'adklick-script-error') {
-        status.textContent = 'Status: Das AdKlick-Script konnte nicht geladen werden. Bitte Netzwerkfehler prüfen.';
-      }
-    }
-
-    let frame = null;
-    window.addEventListener('message', handleAdKlickMessage);
+    let adScript = null;
 
     accept.addEventListener('click', () => {
-      if (frame) return;
-      frame = document.createElement('iframe');
-      frame.title = 'Isolierte AdKlick-Testanzeige';
-      frame.width = '234';
-      frame.height = '60';
-      frame.referrerPolicy = 'no-referrer';
-      frame.setAttribute('sandbox', 'allow-scripts allow-popups');
-      const scriptUrl = 'https://partners.adklick.net/adclick.php?id=2&user=102980&banner=1856&site=0&data=3&width=234&height=60&subid=0';
-      frame.srcdoc = '<!doctype html><html lang="de"><head><meta charset="utf-8"></head><body style="margin:0;width:234px;height:60px;overflow:hidden"><script src="' +
-        scriptUrl +
-        '" type="text/javascript" onload="parent.postMessage({type:\'adklick-script-loaded\'}, \'*\')" onerror="parent.postMessage({type:\'adklick-script-error\'}, \'*\')"><\/script></body></html>';
-      slot.replaceChildren(frame);
-      status.textContent = 'Status: Einwilligung erteilt – AdKlick-Script wird jetzt geladen.';
+      if (adScript) return;
+
+      slot.replaceChildren();
+      adScript = document.createElement('script');
+      adScript.type = 'text/javascript';
+      adScript.async = true;
+      adScript.referrerPolicy = 'no-referrer';
+      adScript.src = 'https://partners.adklick.net/adclick.php?id=2&user=102980&banner=1856&site=0&data=3&width=234&height=60&subid=0';
+
+      adScript.addEventListener('load', () => {
+        status.textContent = 'Status: AdKlick-Script wurde vom Browser geladen. Bitte Banner und weitere Netzwerkanfragen prüfen.';
+      }, { once: true });
+
+      adScript.addEventListener('error', () => {
+        status.textContent = 'Status: Der Browser konnte das AdKlick-Script nicht laden. Bitte Network- und Console-Fehler prüfen.';
+      }, { once: true });
+
+      slot.appendChild(adScript);
+      status.textContent = 'Status: Einwilligung erteilt – direkte AdKlick-Script-Anfrage wurde ausgelöst.';
       accept.disabled = true;
       revoke.disabled = false;
     });
 
     revoke.addEventListener('click', () => {
-      if (frame) {
-        frame.srcdoc = '';
-        frame.remove();
-        frame = null;
+      if (adScript) {
+        adScript.remove();
+        adScript = null;
       }
       slot.replaceChildren();
-      status.textContent = 'Status: Einwilligung widerrufen – Test-iframe entfernt. Bereits erfolgte Netzwerkanfragen können nicht rückgängig gemacht werden.';
+      status.textContent = 'Status: Einwilligung widerrufen – Testfläche geleert und Script-Element entfernt. Bereits gestartete Anfragen/Aktionen können nicht rückgängig gemacht werden.';
       accept.disabled = false;
       revoke.disabled = true;
     });
